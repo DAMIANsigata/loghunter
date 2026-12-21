@@ -12,14 +12,15 @@ public static class AppInfo
     public const string AuthorDiscord = "zwxde";
     public const string Company = "Damian Gherman";
     public const string Copyright = "Copyright (c) 2026 Damian Gherman";
-    public const string Website = "https://loghunter.app";
-    public const string SupportEmail = "support@loghunter.app";
-    public const string PricingUrl = "https://loghunter.app/pricing";
-    public const string PrivacyPolicyUrl = "https://loghunter.app/privacy";
-    public const string TermsUrl = "https://loghunter.app/terms";
+    public const string Website = "https://damiansigata.github.io/loghunter/";
+    public const string SupportEmail = "zozozwxde@gmail.com";
+    public const string PricingUrl = "https://damiansigata.github.io/loghunter/#pricing";
+    public const string PrivacyPolicyUrl = "https://damiansigata.github.io/loghunter/privacy.html";
+    public const string TermsUrl = "https://damiansigata.github.io/loghunter/terms.html";
+    public const string RefundPolicyUrl = "https://damiansigata.github.io/loghunter/refund.html";
     public const string GitHubUrl = "https://github.com/DAMIANsigata";
-    public const string ReleasesUrl = "https://github.com/loghunter-app/loghunter/releases";
-    public const string IssuesUrl = "https://github.com/loghunter-app/loghunter/issues";
+    public const string ReleasesUrl = "https://github.com/DAMIANsigata/loghunter/releases";
+    public const string IssuesUrl = "https://github.com/DAMIANsigata/loghunter/issues";
 
     /// <summary>Semantic version of the running build (e.g. "1.0.0").</summary>
     public static string Version { get; } = ReadVersion();

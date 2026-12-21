@@ -43,7 +43,7 @@
         "2 device activations",
         "1 year of rule and feature updates included"
       ],
-      "checkoutUrl": "https://loghunter.app/buy/lifetime",
+      "checkoutUrl": "https://zozowave.gumroad.com/l/mhspry",
       "maxDevices": 2
     },
     {
@@ -64,7 +64,7 @@
         "Future premium functionality",
         "2 device activations"
       ],
-      "checkoutUrl": "https://loghunter.app/buy/monthly",
+      "checkoutUrl": "https://damiansigata.github.io/loghunter/checkout.html?plan=monthly",
       "maxDevices": 2
     },
     {
@@ -85,7 +85,7 @@
         "Future premium functionality",
         "2 device activations"
       ],
-      "checkoutUrl": "https://loghunter.app/buy/annual",
+      "checkoutUrl": "https://damiansigata.github.io/loghunter/checkout.html?plan=annual",
       "maxDevices": 2
     }
   ],

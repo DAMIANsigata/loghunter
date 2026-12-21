@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LogHunter Pro — Checkout</title>
+<style>
+  :root { --bg:#0b1220; --card:#111b2e; --border:#1e2a44; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --purple:#a78bfa; }
+  body { margin:0; font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 28px 24px 60px; }
+  a { color: var(--accent); }
+  h1 { font-size: 30px; margin: 12px 0 6px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-top: 18px; }
+  .card h2 { margin: 0 0 4px; font-size: 20px; }
+  .price { font-size: 26px; font-weight: 700; }
+  .muted { color: var(--muted); font-size: 14px; }
+  button.buy { margin-top: 12px; padding: 12px 20px; border: 0; border-radius: 8px; font-weight: 600; font-size: 15px; cursor: pointer; background: var(--accent); color: #04121f; }
+  button.buy.alt { background: var(--purple); color: #150c33; }
+  ul { color: var(--muted); font-size: 14px; }
+  .note { background:#0f1b30; border:1px solid var(--border); border-radius:8px; padding:10px 14px; font-size:13.5px; color:var(--muted); margin-top:16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p><a href="index.html">← LogHunter</a></p>
+  <h1>LogHunter Pro</h1>
+  <p class="muted">All Pro features on 2 devices. Tax is calculated at checkout by Paddle.com, the merchant of record.</p>
+
+  <div class="card" id="monthly">
+    <h2>Pro Monthly</h2>
+    <div class="price">€5.99 <span class="muted" style="font-size:14px;font-weight:400">/ month</span></div>
+    <ul>
+      <li>All advanced detection rules and correlation rules</li>
+      <li>Continuous monitoring, PDF reports, custom rules, investigations</li>
+      <li>Rule and feature updates while subscribed · cancel any time</li>
+    </ul>
+    <button class="buy" data-price="pri_01mad5mcw2n0j6zqvd4ehzx7fc" data-plan="monthly">Subscribe monthly</button>
+  </div>
+
+  <div class="card" id="annual">
+    <h2>Pro Annual <span class="muted" style="font-size:14px">— save ~30%</span></h2>
+    <div class="price">€49.99 <span class="muted" style="font-size:14px;font-weight:400">/ year</span></div>
+    <ul>
+      <li>Everything in Pro Monthly, billed yearly</li>
+      <li>Rule and feature updates while subscribed</li>
+      <li>2 device activations</li>
+    </ul>
+    <button class="buy alt" data-price="pri_01mad5n3y57bgbjf9j5n19stx2" data-plan="annual">Subscribe yearly</button>
+  </div>
+
+  <div class="card" id="lifetime">
+    <h2>Pro Lifetime</h2>
+    <div class="price">€29.99 <span class="muted" style="font-size:14px;font-weight:400">one-time</span></div>
+    <ul>
+      <li>Pay once, keep Pro features for the lifetime of LogHunter 1.x</li>
+      <li>1 year of rule and feature updates included</li>
+      <li>2 device activations</li>
+    </ul>
+    <a class="btn" href="https://zozowave.gumroad.com/l/mhspry" style="display:inline-block;margin-top:12px;padding:12px 20px;border-radius:8px;background:var(--accent);color:#04121f;font-weight:600;text-decoration:none">Buy Lifetime on Gumroad</a>
+  </div>
+
+  <div class="note" id="status">Loading checkout…</div>
+
+  <p class="muted" style="margin-top:22px">
+    After payment you receive a license key by e-mail. Enter it in LogHunter → License to activate.
+    See the <a href="refund.html">refund policy</a>, <a href="terms.html">terms</a> and <a href="privacy.html">privacy policy</a>.
+  </p>
+</div>
+
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+<script>
+  (function () {
+    var PADDLE_CLIENT_TOKEN = 'live_da36773d7ff690135d00a2884f5';
+    var status = document.getElementById('status');
+    var ready = false;
+    try {
+      if (window.Paddle) {
+        Paddle.Initialize({ token: PADDLE_CLIENT_TOKEN });
+        ready = true;
+        status.textContent = 'Checkout ready. Payments are processed securely by Paddle.com (merchant of record).';
+      }
+    } catch (e) {
+      status.textContent = 'Checkout is not available right now. Please try again later or use the Lifetime option on Gumroad.';
+    }
+
+    var plan = new URLSearchParams(location.search).get('plan');
+    if (plan === 'monthly' || plan === 'annual') {
+      var el = document.getElementById(plan);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    document.querySelectorAll('button.buy').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (!ready) { status.textContent = 'Checkout is not available right now. Please try again later.'; return; }
+        try {
+          Paddle.Checkout.open({
+            items: [{ priceId: btn.getAttribute('data-price'), quantity: 1 }],
+            settings: { displayMode: 'overlay', locale: 'en' }
+          });
+        } catch (e) {
+          status.textContent = 'Could not open the checkout. Please try again.';
+        }
+      });
+    });
+  })();
+</script>
+</body>
+</html>
