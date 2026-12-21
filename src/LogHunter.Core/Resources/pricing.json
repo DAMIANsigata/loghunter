@@ -1,0 +1,106 @@
+{
+  "version": 3,
+  "updatedAt": "2026-12-21T00:00:00Z",
+  "currency": "EUR",
+  "priceNote": "Prices are shown in EUR and include applicable VAT where required. The final tax amount is calculated at checkout by the Merchant of Record.",
+  "merchantNote": "Payments are processed by Paddle.com (Merchant of Record) or Gumroad. LogHunter never sees or stores card data.",
+  "plans": [
+    {
+      "id": "free",
+      "name": "Free",
+      "edition": "free",
+      "price": 0,
+      "interval": "forever",
+      "badge": "",
+      "tagline": "A clear first look at what your Windows logs are saying.",
+      "features": [
+        "Basic Windows event analysis",
+        "Event Explorer",
+        "21 standard detection rules",
+        "Basic dashboard",
+        "CSV export",
+        "Works offline, no account required"
+      ],
+      "checkoutUrl": "",
+      "maxDevices": 0
+    },
+    {
+      "id": "pro_lifetime",
+      "name": "Pro Lifetime",
+      "edition": "pro",
+      "price": 29.99,
+      "interval": "one_time",
+      "badge": "Best value",
+      "tagline": "Pay once. Keep Pro features for the lifetime of LogHunter 1.x.",
+      "features": [
+        "Everything in Free",
+        "19 advanced detection rules",
+        "10 correlation rules",
+        "Continuous monitoring",
+        "PDF reporting",
+        "Custom rules",
+        "Investigation management",
+        "2 device activations",
+        "1 year of rule and feature updates included"
+      ],
+      "checkoutUrl": "https://loghunter.app/buy/lifetime",
+      "maxDevices": 2
+    },
+    {
+      "id": "pro_monthly",
+      "name": "Pro Monthly",
+      "edition": "pro",
+      "price": 5.99,
+      "interval": "month",
+      "badge": "",
+      "tagline": "All Pro features, billed monthly. Cancel any time.",
+      "features": [
+        "Everything in Free",
+        "All advanced detection rules",
+        "New detection rule updates",
+        "Continuous monitoring and correlation",
+        "PDF reporting, custom rules, investigations",
+        "Priority support",
+        "Future premium functionality",
+        "2 device activations"
+      ],
+      "checkoutUrl": "https://loghunter.app/buy/monthly",
+      "maxDevices": 2
+    },
+    {
+      "id": "pro_annual",
+      "name": "Pro Annual",
+      "edition": "pro",
+      "price": 49.99,
+      "interval": "year",
+      "badge": "Save 30%",
+      "tagline": "All Pro features and updates for a full year.",
+      "features": [
+        "Everything in Free",
+        "All advanced detection rules",
+        "New detection rule updates",
+        "Continuous monitoring and correlation",
+        "PDF reporting, custom rules, investigations",
+        "Priority support",
+        "Future premium functionality",
+        "2 device activations"
+      ],
+      "checkoutUrl": "https://loghunter.app/buy/annual",
+      "maxDevices": 2
+    }
+  ],
+  "features": [
+    { "key": "basic_dashboard", "name": "Basic dashboard", "free": true, "pro": true },
+    { "key": "event_explorer", "name": "Event Explorer", "free": true, "pro": true },
+    { "key": "standard_rules", "name": "Standard detection rules (21)", "free": true, "pro": true },
+    { "key": "csv_export", "name": "CSV export", "free": true, "pro": true },
+    { "key": "advanced_rules", "name": "Advanced detection rules (19)", "free": false, "pro": true },
+    { "key": "event_correlation", "name": "Advanced event correlation (10 rules)", "free": false, "pro": true },
+    { "key": "continuous_monitoring", "name": "Continuous monitoring", "free": false, "pro": true },
+    { "key": "pdf_reporting", "name": "PDF reporting", "free": false, "pro": true },
+    { "key": "custom_rules", "name": "Custom rules", "free": false, "pro": true },
+    { "key": "investigations", "name": "Investigation management", "free": false, "pro": true },
+    { "key": "rule_updates", "name": "New detection rule updates", "free": false, "pro": true },
+    { "key": "priority_support", "name": "Priority support", "free": false, "pro": true }
+  ]
+}

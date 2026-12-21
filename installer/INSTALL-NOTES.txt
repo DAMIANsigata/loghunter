@@ -1,0 +1,29 @@
+LogHunter 1.0.0 - installation notes
+=====================================
+
+Created by Damian Gherman.
+GitHub: https://github.com/DAMIANsigata  |  LinkedIn: https://www.linkedin.com/in/gherman-damian  |  Discord: zwxde
+
+What will be installed
+----------------------
+- LogHunter.exe (about 65 MB, self-contained Windows desktop application; .NET 8 is included, nothing else is installed)
+- Documentation in the "docs" sub-folder of the installation directory
+
+Where your data goes
+--------------------
+%LOCALAPPDATA%\LogHunter  (event cache, findings, investigations, settings, licence, reports, logs)
+Uninstalling keeps this folder so your data and licence survive a reinstall.
+
+Good to know
+------------
+- The Free edition needs no licence key and no account and works offline.
+- Reading the Security event log (and the PowerShell, Task Scheduler and Defender channels) needs
+  administrator rights. Start LogHunter normally, then click "Restart as administrator" in the app.
+- LogHunter analyses Windows event logs with heuristic rules. It is not an antivirus, EDR or SIEM
+  replacement: findings point you to what deserves a look and can include false positives.
+- 1.0.0 is not code-signed yet, so Windows SmartScreen may show "Unknown publisher". Verify the
+  SHA-256 of the installer against checksums\SHA256SUMS.txt if you downloaded it from a mirror.
+- Privacy: no telemetry. Network traffic is limited to licence activation/validation, update checks
+  and the public price list. See PRIVACY-POLICY.md.
+
+Licence agreement: LICENSE.txt (shown on the next page).

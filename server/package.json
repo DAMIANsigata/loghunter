@@ -1,0 +1,18 @@
+{
+  "name": "loghunter-license-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "LogHunter licensing backend: license activation, validation, device limits, Paddle and Gumroad webhooks, pricing and release feed.",
+  "author": "Damian Gherman",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "init": "node src/init.js",
+    "test": "node --test test/",
+    "licenses": "node src/admin-cli.js list",
+    "create-license": "node src/admin-cli.js create"
+  }
+}

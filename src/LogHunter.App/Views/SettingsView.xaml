@@ -1,0 +1,80 @@
+<UserControl x:Class="LogHunter.App.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="24,16,24,24">
+        <StackPanel MaxWidth="880" HorizontalAlignment="Left">
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="Scan scope" Style="{StaticResource SectionTitle}" />
+                    <TextBlock Style="{StaticResource MutedText}" Text="Choose which Windows event channels LogHunter reads. The Security channel needs administrator rights; the Pro rules for PowerShell, scheduled tasks and Microsoft Defender use the operational channels listed below." />
+                    <StackPanel x:Name="ChannelsPanel" Margin="0,12,0,0" />
+                    <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                        <TextBlock Text="Max events per channel" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" Width="190" />
+                        <TextBox x:Name="MaxEventsBox" Width="100" />
+                        <TextBlock Text="Default range (hours)" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" Margin="28,0,10,0" />
+                        <TextBox x:Name="RangeBox" Width="80" />
+                    </StackPanel>
+                    <CheckBox x:Name="AutoScanCheck" Style="{StaticResource DarkCheck}" Content="Run a scan automatically when LogHunter starts (when the last scan is older than 15 minutes)" Margin="0,14,0,0" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="Continuous monitoring (Pro)" Style="{StaticResource SectionTitle}" />
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Check interval" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" Width="190" />
+                        <ComboBox x:Name="IntervalCombo" Style="{StaticResource DarkCombo}" Width="150">
+                            <ComboBoxItem Content="30 seconds" Tag="30" />
+                            <ComboBoxItem Content="1 minute" Tag="60" />
+                            <ComboBoxItem Content="2 minutes" Tag="120" />
+                            <ComboBoxItem Content="5 minutes" Tag="300" />
+                            <ComboBoxItem Content="15 minutes" Tag="900" />
+                        </ComboBox>
+                    </StackPanel>
+                    <CheckBox x:Name="NotifyCheck" Style="{StaticResource DarkCheck}" Content="Show a notification when monitoring finds something new" Margin="0,12,0,0" />
+                    <TextBlock Style="{StaticResource MutedText}" Margin="0,8,0,0" FontSize="11.5" Text="Monitoring starts on the Monitoring page (Pro edition). LogHunter does not install a Windows service; it watches while the application is open." />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="Updates" Style="{StaticResource SectionTitle}" />
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Release channel" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" Width="190" />
+                        <ComboBox x:Name="ChannelCombo" Style="{StaticResource DarkCombo}" Width="150">
+                            <ComboBoxItem Content="Stable" Tag="stable" />
+                            <ComboBoxItem Content="Beta" Tag="beta" />
+                        </ComboBox>
+                    </StackPanel>
+                    <CheckBox x:Name="AutoUpdateCheck" Style="{StaticResource DarkCheck}" Content="Check for updates automatically when LogHunter starts" Margin="0,12,0,0" />
+                    <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                        <Button Content="Check now" Style="{StaticResource SecondaryButton}" Click="CheckUpdates_Click" />
+                        <TextBlock x:Name="UpdateStatusText" VerticalAlignment="Center" Margin="12,0,0,0" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" />
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource MutedText}" Margin="0,8,0,0" FontSize="11.5" Text="Beta releases may contain unfinished features. Stable releases are recommended for everyday use." />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="Local data" Style="{StaticResource SectionTitle}" />
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Keep findings for (days)" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" Width="190" />
+                        <TextBox x:Name="RetentionBox" Width="80" />
+                    </StackPanel>
+                    <TextBlock x:Name="DataInfoText" Style="{StaticResource MutedText}" Margin="0,10,0,0" FontSize="11.5" />
+                    <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                        <Button Content="Open data folder" Style="{StaticResource SecondaryButton}" Click="OpenDataFolder_Click" />
+                        <Button Content="Clear captured events and findings…" Style="{StaticResource DangerButton}" Margin="10,0,0,0" Click="ClearData_Click" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <StackPanel Orientation="Horizontal">
+                <Button Content="Save settings" Style="{StaticResource AccentButton}" Click="Save_Click" />
+                <TextBlock x:Name="SaveStatusText" VerticalAlignment="Center" Margin="14,0,0,0" FontSize="12" Foreground="{StaticResource SuccessBrush}" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

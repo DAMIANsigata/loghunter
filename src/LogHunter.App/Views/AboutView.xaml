@@ -1,0 +1,78 @@
+<UserControl x:Class="LogHunter.App.Views.AboutView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="24,16,24,24">
+        <StackPanel MaxWidth="820" HorizontalAlignment="Left">
+            <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Image Width="52" Height="52" Source="pack://application:,,,/Assets/logo-256.png" RenderOptions.BitmapScalingMode="HighQuality" />
+                        <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="LogHunter" FontSize="22" FontWeight="SemiBold" />
+                            <TextBlock Text="Created by Damian Gherman" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource AccentBrush}" />
+                            <TextBlock x:Name="VersionText" FontSize="12.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,2,0,0" />
+                        </StackPanel>
+                    </StackPanel>
+                    <TextBlock Margin="0,14,0,0" TextWrapping="Wrap" FontSize="13"
+                               Text="LogHunter makes Windows event logs easier to read. It collects events from the channels you choose, evaluates heuristic detection rules, shows what deserves a look with plain-language explanations, and keeps everything on your computer." />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="What LogHunter is — and is not" Style="{StaticResource SectionTitle}" />
+                    <TextBlock Style="{StaticResource MutedText}" Margin="0,0,0,8" Text="• LogHunter is a local event log analysis tool. It is not an antivirus, EDR or a replacement for an enterprise SIEM." />
+                    <TextBlock Style="{StaticResource MutedText}" Margin="0,0,0,8" Text="• Findings are heuristic indicators based on the events that were collected. They do not prove that an attack occurred, and no tool detects every possible problem." />
+                    <TextBlock Style="{StaticResource MutedText}" Margin="0,0,0,8" Text="• Coverage depends on which channels you scan, on Windows audit settings (for example process creation auditing or PowerShell script block logging) and on how far back the logs go." />
+                    <TextBlock Style="{StaticResource MutedText}" Text="• Always confirm a finding against the source events and your own context before taking action." />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="This installation" Style="{StaticResource SectionTitle}" />
+                    <TextBlock x:Name="RulesText" Style="{StaticResource MutedText}" Margin="0,0,0,6" />
+                    <TextBlock x:Name="DataText" Style="{StaticResource MutedText}" Margin="0,0,0,6" />
+                    <TextBlock x:Name="LicenseText" Style="{StaticResource MutedText}" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="Created by Damian Gherman — connect" Style="{StaticResource SectionTitle}" />
+                    <TextBlock Style="{StaticResource MutedText}" Margin="0,0,0,10"
+                               Text="LogHunter is designed, built and maintained by Damian Gherman. Follow the project, get in touch or say hello:" />
+                    <StackPanel Orientation="Horizontal">
+                        <Button Style="{StaticResource SecondaryButton}" Click="GitHub_Click" Content="GitHub  ·  DAMIANsigata" />
+                        <Button Style="{StaticResource SecondaryButton}" Click="LinkedIn_Click" Content="LinkedIn  ·  gherman-damian" Margin="10,0,0,0" />
+                        <Button Style="{StaticResource SecondaryButton}" Click="Discord_Click" Content="Discord  ·  zwxde (copy)" Margin="10,0,0,0" />
+                    </StackPanel>
+                    <TextBlock x:Name="SocialText" Style="{StaticResource MutedText}" Margin="0,10,0,0" FontSize="11.5"
+                               Text="github.com/DAMIANsigata  ·  linkedin.com/in/gherman-damian  ·  Discord: zwxde" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="Privacy" Style="{StaticResource SectionTitle}" />
+                    <TextBlock Style="{StaticResource MutedText}" Margin="0,0,0,8"
+                               Text="Your event logs, findings and investigations stay on this computer. LogHunter connects to the internet only to activate or validate a license, to check for updates and to fetch the current price list. No analytics or telemetry is sent." />
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="Privacy policy" Style="{StaticResource LinkButton}" Click="Privacy_Click" />
+                        <TextBlock Text="·" Margin="10,0" Foreground="{StaticResource TextMutedBrush}" />
+                        <Button Content="Terms of service" Style="{StaticResource LinkButton}" Click="Terms_Click" />
+                        <TextBlock Text="·" Margin="10,0" Foreground="{StaticResource TextMutedBrush}" />
+                        <Button Content="Website" Style="{StaticResource LinkButton}" Click="Website_Click" />
+                        <TextBlock Text="·" Margin="10,0" Foreground="{StaticResource TextMutedBrush}" />
+                        <Button Content="Release notes" Style="{StaticResource LinkButton}" Click="Releases_Click" />
+                        <TextBlock Text="·" Margin="10,0" Foreground="{StaticResource TextMutedBrush}" />
+                        <Button Content="Support" Style="{StaticResource LinkButton}" Click="Support_Click" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Style="{StaticResource MutedText}" FontSize="11.5"
+                       Text="LogHunter is created and maintained by Damian Gherman. Copyright (c) 2026 Damian Gherman. All rights reserved. Built with .NET 8 and WPF. Third-party components: Microsoft.Data.Sqlite and SQLite (public domain / MIT), System.Diagnostics.EventLog (MIT). All other product names are the property of their respective owners." />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

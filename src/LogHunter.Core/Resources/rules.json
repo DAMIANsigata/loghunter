@@ -1,0 +1,1101 @@
+{
+  "schemaVersion": 1,
+  "rulesVersion": "2026.12.1",
+  "notes": "Heuristic detections for Windows event logs. They identify indicators that deserve a look; they are not a guarantee that malicious activity occurred.",
+  "rules": [
+    {
+      "id": "LH-F001",
+      "name": "Failed logon",
+      "severity": "Low",
+      "category": "Authentication",
+      "edition": "Free",
+      "channels": [
+        "Security"
+      ],
+      "eventIds": [
+        4625
+      ],
+      "description": "An account failed to log on. Event 4625 records the target account, the failure status and the source address or workstation.",
+      "recommendation": "Confirm the account and source. For repeated failures, check the failure reason in the event and consider a password reset if the attempts were not expected.",
+      "mitre": [
+        "T1110"
+      ],
+      "titleTemplate": "Failed logon for {group}",
+      "tags": [
+        "logon"
+      ],
+      "aggregation": {
+        "threshold": 1,
+        "windowMinutes": 0,
+        "groupByProperty": 4,
+        "groupByLabel": "account"
+      }
+    },
+    {
+      "id": "LH-F002",
+      "name": "Account locked out",
+      "severity": "Medium",
+      "category": "Authentication",
+      "edition": "Free",
+      "channels": [
+        "Security"
+      ],
+      "eventIds": [
+        4740
+      ],
+      "description": "An account was locked out because too many bad password attempts were made.",
+      "recommendation": "Identify where the failed attempts came from (workstation, service account or remote address) and verify the user's current activity.",
+      "mitre": [
+        "T1110"
+      ],
+      "titleTemplate": "Account lockout for {group}",
+      "tags": [
+        "logon"
+      ],
+      "aggregation": {
+        "threshold": 1,
+        "windowMinutes": 0,
+        "groupByProperty": 0,
+        "groupByLabel": "account"
+      }
+    },
+    {
+      "id": "LH-F003",
+      "name": "User account created",
+      "severity": "Medium",
+      "category": "Account management",
+      "edition": "Free",
+      "channels": [
+        "Security"
+      ],
+      "eventIds": [
+        4720
+      ],
+      "description": "A new user account was created.",
+      "recommendation": "Confirm the account was created by an authorised administrator and that least-privilege and naming policies were followed.",
+      "mitre": [
+        "T1136.001"
+      ],
+      "titleTemplate": "User account created: {group}",
+      "tags": [
+        "account"
+      ],
+      "aggregation": {
+        "threshold": 1,
+        "windowMinutes": 0,
+        "groupByProperty": 0,
+        "groupByLabel": "account"
+      }
+    },
+    {
+      "id": "LH-F004",
+      "name": "Member added to a security-enabled group",
+      "severity": "Medium",
+      "category": "Account management",
+      "edition": "Free",
+      "channels": [
+        "Security"
+      ],
+      "eventIds": [
+        4728
+      ],
+      "description": "A member was added to a security-enabled global group, which can change that account's access rights.",
+      "recommendation": "Verify the change was approved and that the membership follows least-privilege.",
+      "mitre": [
+        "T1098"
+      ],
+      "titleTemplate": "Group membership changed: {group}",
+      "tags": [
+        "account",
+        "privilege"
+      ],
+      "aggregation": {
+        "threshold": 1,
+        "windowMinutes": 0,
+        "groupByProperty": 0,
+        "groupByLabel": "member"
+      }
+    },
+    {
+      "id": "LH-F005",
+      "name": "Member added to a local group",
+      "severity": "Medium",
+      "category": "Account management",
+      "edition": "Free",
+      "channels": [
+        "Security"
+      ],
+      "eventIds": [
+        4732
+      ],
+      "description": "A member was added to a security-enabled local group such as Administrators or Remote Desktop Users.",
+      "recommendation": "Check which local group was modified (for example Administrators) and confirm the change was intended.",
+      "mitre": [
+        "T1098"
+      ],
+      "titleTemplate": "Local group membership changed: {group}",
+      "tags": [
+        "account",
+        "privilege"
+      ],
+      "aggregation": {
+        "threshold": 1,
+        "windowMinutes": 0,
+        "groupByProperty": 0,
+        "groupByLabel": "member"
+      }
+    },
+    {
+      "id": "LH-F006",
+      "name": "Security audit log cleared",
+      "severity": "High",
+      "category": "Audit",
+      "edition": "Free",
+      "channels": [
+        "Security"
+      ],
+      "eventIds": [
+        1102
+      ],
+      "description": "The Windows Security audit log was cleared. This is a normal administrative action, but it can also be used to remove evidence.",
+      "recommendation": "Confirm who cleared the log and why. Compare with change records and check what happened immediately before the clear.",
+      "mitre": [
+        "T1070.001"
+      ],
+      "titleTemplate": "Security audit log cleared",
+      "tags": [
+        "audit"
+      ]
+    },
+    {
+      "id": "LH-F007",
+      "name": "New service installed",
+      "severity": "Medium",
+      "category": "Persistence",
+      "edition": "Free",
+      "channels": [
+        "System"
+      ],
+      "eventIds": [
+        7045
+      ],
+      "description": "The Service Control Manager installed a new service. Services are a common persistence mechanism.",
+      "recommendation": "Verify the service name, binary path and account. Unknown services started from temporary or user-writable folders deserve a closer look.",
+      "mitre": [
+        "T1543.003"
+      ],
+      "titleTemplate": "New service installed: {group}",
+      "tags": [
+        "service"
+      ],
+      "aggregation": {
+        "threshold": 1,
+        "windowMinutes": 0,
+        "groupByProperty": 0,
+        "groupByLabel": "service"
+      }
+    },
+    {
+      "id": "LH-F008",
+      "name": "Service terminated unexpectedly",
+      "severity": "Medium",
+      "category": "Reliability",
+      "edition": "Free",
+      "channels": [
+        "System"
+      ],
+      "eventIds": [
+        7031,
+        7034
+      ],
+      "description": "A service terminated unexpectedly and the Service Control Manager may attempt to restart it.",
+      "recommendation": "Identify the service and check the Application log for a matching crash. Repeated crashes of security services deserve attention.",
+      "mitre": [],
+      "titleTemplate": "Service terminated unexpectedly: {group}",
+      "tags": [
+        "service"
+      ],
+      "aggregation": {
+        "threshold": 1,
+        "windowMinutes": 0,
+        "groupByProperty": 0,
+        "groupByLabel": "service"
+      }
+    },
+    {
+      "id": "LH-F009",
+      "name": "Unexpected system shutdown",
+      "severity": "Medium",
+      "category": "Reliability",
+      "edition": "Free",
+      "channels": [
+        "System"
+      ],
+      "eventIds": [
+        6008
+      ],
+      "description": "The previous system shutdown was unexpected (for example a power loss or a crash).",
+      "recommendation": "Check whether the shutdown was planned. If not, inspect the System log around that time and the Windows memory dump files.",
+      "mitre": [],
+      "titleTemplate": "Unexpected system shutdown",
+      "tags": [
+        "reliability"
+      ]
+    },
+    {
+      "id": "LH-F010",
+      "name": "System time changed",
+      "severity": "Medium",
+      "category": "Integrity",
+      "edition": "Free",
+      "channels": [
+        "Security"
+      ],
+      "eventIds": [
+        4616
+      ],
+      "description": "The system time was changed. Time changes can affect log correlation and, in some cases, licensing or certificate validation.",
+      "recommendation": "Confirm the change was made by an administrator or the time service. Unexpected time changes can be a sign of tampering.",
+      "mitre": [
+        "T1099"
+      ],
+      "titleTemplate": "System time changed",
+      "tags": [
+        "integrity"
+      ]
+    },
+    {
+      "id": "LH-F011",
+      "name": "Application crash",
+      "severity": "Low",
+      "category": "Reliability",
+      "edition": "Free",
+      "channels": [
+        "Application"
+      ],
+      "eventIds": [
+        1000
+      ],
+      "description": "An application crashed with an unhandled error.",
+      "recommendation": "Check whether the crashing application is expected. Repeated crashes may indicate a faulty update or a compatibility problem.",
+      "mitre": [],
+      "titleTemplate": "Application crash: {group}",
+      "tags": [
+        "reliability"
+      ],
+      "aggregation": {
+        "threshold": 1,
+        "windowMinutes": 0,
+        "groupByProperty": 0,
+        "groupByLabel": "application"
+      }
+    },
+    {
+      "id": "LH-F012",
+      "name": "Malware or unwanted software detected",
+      "severity": "High",
+      "category": "Malware",
+      "edition": "Free",
+      "channels": [
+        "Microsoft-Windows-Windows Defender/Operational"
+      ],
+      "eventIds": [
+        1116,
+        1117
+      ],
+      "description": "Microsoft Defender detected malware or potentially unwanted software and recorded the action taken.",
+      "recommendation": "Review the detection name and path in the event, confirm the threat was removed or quarantined, and run a full scan if the status is uncertain.",
+      "mitre": [],
+      "titleTemplate": "Defender detection",
+      "tags": [
+        "defender"
+      ],
+      "aggregation": {
+        "threshold": 1,
+        "windowMinutes": 0
+      }
+    },
+    {
+      "id": "LH-F013",
+      "name": "Real-time protection disabled",
+      "severity": "High",
+      "category": "Security controls",
+      "edition": "Free",
+      "channels": [
+        "Microsoft-Windows-Windows Defender/Operational"
+      ],
+      "eventIds": [
+        5001
+      ],
+      "description": "Microsoft Defender real-time protection was disabled or failed to start.",
+      "recommendation": "Confirm the change was intentional and that protection is enabled again. Check which account made the change.",
+      "mitre": [
+        "T1562.001"
+      ],
+      "titleTemplate": "Defender real-time protection disabled",
+      "tags": [
+        "defender"
+      ]
+    },
+    {
+      "id": "LH-F014",
+      "name": "Windows Update installation failed",
+      "severity": "Low",
+      "category": "Updates",
+      "edition": "Free",
+      "channels": [
+        "System"
+      ],
+      "eventIds": [
+        20
+      ],
+      "description": "Windows Update reported that an update failed to install.",
+      "recommendation": "Check the update history and retry. Systems that have not received security updates for a long time are more exposed.",
+      "mitre": [],
+      "titleTemplate": "Windows Update installation failed",
+      "tags": [
+        "updates"
+      ],
+      "aggregation": {
+        "threshold": 1,
+        "windowMinutes": 0
+      }
+    },
+    {
+      "id": "LH-F015",
+      "name": "Audit policy changed",
+      "severity": "Medium",
+      "category": "Audit",
+      "edition": "Free",
+      "channels": [
+        "Security"
+      ],
+      "eventIds": [
+        4719
+      ],
+      "description": "The system audit policy was changed, which affects which security events are recorded.",
+      "recommendation": "Verify the change was made through a change process. Audit policy changes can reduce visibility if they are unexpected.",
+      "mitre": [
+        "T1562.002"
+      ],
+      "titleTemplate": "System audit policy changed",
+      "tags": [
+        "audit"
+      ]
+    },
+    {
+      "id": "LH-F016",
+      "name": "Windows Firewall rule changed",
+      "severity": "Medium",
+      "category": "Network",
+      "edition": "Free",
+      "channels": [
+        "Security"
+      ],
+      "eventIds": [
+        4946,
+        4947,
+        4948
+      ],
+      "description": "A rule was added to, modified in, or deleted from the Windows Firewall.",
+      "recommendation": "Confirm the rule change was approved and review rules that open inbound ports to all networks.",
+      "mitre": [
+        "T1562.004"
+      ],
+      "titleTemplate": "Firewall rule changed",
+      "tags": [
+        "network"
+      ],
+      "aggregation": {
+        "threshold": 1,
+        "windowMinutes": 0
+      }
+    },
+    {
+      "id": "LH-F017",
+      "name": "Logon using explicit credentials",
+      "severity": "Low",
+      "category": "Authentication",
+      "edition": "Free",
+      "channels": [
+        "Security"
+      ],
+      "eventIds": [
+        4648
+      ],
+      "description": "A logon was attempted using explicit credentials (for example 'Run as different user' or a remote administration tool).",
+      "recommendation": "Check whether the explicit logon was expected for that account and target server.",
+      "mitre": [
+        "T1078"
+      ],
+      "titleTemplate": "Explicit-credential logon for {group}",
+      "tags": [
+        "logon"
+      ],
+      "aggregation": {
+        "threshold": 1,
+        "windowMinutes": 0,
+        "groupByProperty": 4,
+        "groupByLabel": "account"
+      }
+    },
+    {
+      "id": "LH-F018",
+      "name": "Special privileges assigned to new logon",
+      "severity": "Info",
+      "category": "Authentication",
+      "edition": "Free",
+      "channels": [
+        "Security"
+      ],
+      "eventIds": [
+        4672
+      ],
+      "description": "A new logon was assigned administrative-equivalent privileges (common for administrators and SYSTEM).",
+      "recommendation": "Use this as context. If an unexpected account receives special privileges, review its group membership.",
+      "mitre": [
+        "T1078.002"
+      ],
+      "titleTemplate": "Privileged logon: {group}",
+      "tags": [
+        "logon",
+        "privilege"
+      ],
+      "aggregation": {
+        "threshold": 1,
+        "windowMinutes": 0,
+        "groupByProperty": 1,
+        "groupByLabel": "account"
+      }
+    },
+    {
+      "id": "LH-F019",
+      "name": "Event log service started or stopped",
+      "severity": "Info",
+      "category": "Audit",
+      "edition": "Free",
+      "channels": [
+        "System"
+      ],
+      "eventIds": [
+        6005,
+        6006
+      ],
+      "description": "The Windows Event Log service started or stopped (this normally happens at boot and shutdown).",
+      "recommendation": "Normally no action is needed. Unexpected stops outside maintenance windows are worth checking.",
+      "mitre": [],
+      "titleTemplate": "Event log service start/stop",
+      "tags": [
+        "audit"
+      ],
+      "aggregation": {
+        "threshold": 1,
+        "windowMinutes": 0
+      }
+    },
+    {
+      "id": "LH-F020",
+      "name": "Disk error",
+      "severity": "Low",
+      "category": "Reliability",
+      "edition": "Free",
+      "channels": [
+        "System"
+      ],
+      "eventIds": [
+        7,
+        11,
+        51,
+        153
+      ],
+      "description": "The disk subsystem reported a bad block or a retried I/O operation.",
+      "recommendation": "Back up important data and check the drive health (for example with the manufacturer's diagnostic tool).",
+      "mitre": [],
+      "titleTemplate": "Disk error reported",
+      "tags": [
+        "reliability"
+      ],
+      "aggregation": {
+        "threshold": 1,
+        "windowMinutes": 0
+      }
+    },
+    {
+      "id": "LH-F021",
+      "name": "Application stopped responding",
+      "severity": "Low",
+      "category": "Reliability",
+      "edition": "Free",
+      "channels": [
+        "Application"
+      ],
+      "eventIds": [
+        1002
+      ],
+      "description": "An application hung and stopped responding to Windows messages.",
+      "recommendation": "Check whether the application is expected to run. Repeated hangs can indicate a compatibility or resource problem.",
+      "mitre": [],
+      "titleTemplate": "Application hang: {group}",
+      "tags": [
+        "reliability"
+      ],
+      "aggregation": {
+        "threshold": 1,
+        "windowMinutes": 0,
+        "groupByProperty": 0,
+        "groupByLabel": "application"
+      }
+    },
+    {
+      "id": "LH-P001",
+      "name": "Repeated failed logons for one account",
+      "severity": "High",
+      "category": "Authentication",
+      "edition": "Pro",
+      "channels": [
+        "Security"
+      ],
+      "eventIds": [
+        4625
+      ],
+      "description": "Five or more failed logons for the same account within ten minutes. This pattern is consistent with a brute-force or a stale credential.",
+      "recommendation": "Check the source workstation or IP address in the events. If the attempts were not expected, reset the password and review remote access exposure.",
+      "mitre": [
+        "T1110"
+      ],
+      "titleTemplate": "Repeated failed logons for {group}",
+      "aggregation": {
+        "threshold": 5,
+        "windowMinutes": 10,
+        "groupByProperty": 4,
+        "groupByLabel": "account"
+      }
+    },
+    {
+      "id": "LH-P002",
+      "name": "Failed logons from one source address",
+      "severity": "Medium",
+      "category": "Authentication",
+      "edition": "Pro",
+      "channels": [
+        "Security"
+      ],
+      "eventIds": [
+        4625
+      ],
+      "description": "Ten or more failed logons from the same IP address within ten minutes, which can be a password-spraying pattern against several accounts.",
+      "recommendation": "Look up the source address, check which accounts were targeted, and consider blocking the address at the firewall if it is external.",
+      "mitre": [
+        "T1110.003"
+      ],
+      "titleTemplate": "Failed logons from {group}",
+      "aggregation": {
+        "threshold": 10,
+        "windowMinutes": 10,
+        "groupByProperty": 18,
+        "groupByLabel": "source IP"
+      }
+    },
+    {
+      "id": "LH-P003",
+      "name": "Remote logon failures",
+      "severity": "High",
+      "category": "Authentication",
+      "edition": "Pro",
+      "channels": [
+        "Security"
+      ],
+      "eventIds": [
+        4625
+      ],
+      "propertyConditions": [
+        {
+          "index": 9,
+          "regex": "^(10|3)$"
+        }
+      ],
+      "description": "Five or more failed remote (RDP or network) logons from the same source address within ten minutes. This is a common sign of an RDP brute-force attempt.",
+      "recommendation": "Check Remote Desktop exposure, review the source address and consider restricting RDP with a firewall rule or VPN.",
+      "mitre": [
+        "T1110",
+        "T1021.001"
+      ],
+      "titleTemplate": "Remote logon failures from {group}",
+      "aggregation": {
+        "threshold": 5,
+        "windowMinutes": 10,
+        "groupByProperty": 18,
+        "groupByLabel": "source IP"
+      }
+    },
+    {
+      "id": "LH-P004",
+      "name": "Service installed from an unusual location",
+      "severity": "High",
+      "category": "Persistence",
+      "edition": "Pro",
+      "channels": [
+        "System"
+      ],
+      "eventIds": [
+        7045
+      ],
+      "description": "A new service was installed whose binary path points to a temporary or user-writable folder, or to a script interpreter. This is a common persistence technique.",
+      "recommendation": "Inspect the service binary path and account, verify the file exists and is signed, and remove the service if it is not recognised.",
+      "mitre": [
+        "T1543.003"
+      ],
+      "titleTemplate": "Service installed from an unusual location",
+      "tags": [
+        "service",
+        "persistence"
+      ],
+      "aggregation": {
+        "threshold": 1,
+        "windowMinutes": 0
+      },
+      "propertyConditions": [
+        {
+          "index": 1,
+          "regex": "(?i)(\\\\Temp\\\\|\\\\AppData\\\\|\\\\Users\\\\Public\\\\|\\\\ProgramData\\\\|\\\\Windows\\\\Tasks\\\\|powershell|cmd\\.exe|wscript|cscript|mshta|rundll32|regsvr32)"
+        }
+      ]
+    },
+    {
+      "id": "LH-P005",
+      "name": "Suspicious process command line",
+      "severity": "High",
+      "category": "Execution",
+      "edition": "Pro",
+      "channels": [
+        "Security"
+      ],
+      "eventIds": [
+        4688
+      ],
+      "description": "A process was created with a command line that contains patterns often used by scripts and downloaders (encoded commands, hidden windows, certutil or bitsadmin downloads).",
+      "recommendation": "Read the full command line in the event, identify the parent process and the user, and check whether the download source is trusted.",
+      "mitre": [
+        "T1059",
+        "T1105"
+      ],
+      "titleTemplate": "Suspicious process command line",
+      "tags": [
+        "process"
+      ],
+      "aggregation": {
+        "threshold": 1,
+        "windowMinutes": 0
+      },
+      "propertyConditions": [
+        {
+          "index": 8,
+          "regex": "(?i)(-enc(odedcommand)?\\s|-w(indowstyle)?\\s+hidden|downloadstring|invoke-expression|\\biex\\b|certutil(\\.exe)?\\s+.*-(urlcache|decode)|bitsadmin(\\.exe)?\\s+/transfer|mshta(\\.exe)?\\s+https?://|regsvr32(\\.exe)?\\s+.*scrobj)"
+        }
+      ]
+    },
+    {
+      "id": "LH-P006",
+      "name": "PowerShell script block with suspicious expression",
+      "severity": "Medium",
+      "category": "Execution",
+      "edition": "Pro",
+      "channels": [
+        "Microsoft-Windows-PowerShell/Operational"
+      ],
+      "eventIds": [
+        4104
+      ],
+      "description": "PowerShell script block logging recorded a script that decodes base64, downloads content or runs an expression. These are common building blocks in scripted attacks.",
+      "recommendation": "Review the full script block (event 4104), the user and the parent process. Confirm whether the script is part of a known administrative task.",
+      "mitre": [
+        "T1059.001"
+      ],
+      "titleTemplate": "PowerShell script block with suspicious expression",
+      "tags": [
+        "powershell"
+      ],
+      "aggregation": {
+        "threshold": 1,
+        "windowMinutes": 0
+      },
+      "propertyConditions": [
+        {
+          "index": 2,
+          "regex": "(?i)(FromBase64String|-EncodedCommand|Invoke-Expression|DownloadString|Net\\.WebClient|Start-BitsTransfer|-WindowStyle\\s+Hidden|-w\\s+hidden)"
+        }
+      ]
+    },
+    {
+      "id": "LH-P007",
+      "name": "Scheduled task created",
+      "severity": "Low",
+      "category": "Persistence",
+      "edition": "Pro",
+      "channels": [
+        "Microsoft-Windows-TaskScheduler/Operational"
+      ],
+      "eventIds": [
+        106
+      ],
+      "description": "A scheduled task was registered. Scheduled tasks are frequently used for persistence and for periodic execution.",
+      "recommendation": "Confirm the task was created by a known installer or administrator, and review its action and trigger.",
+      "mitre": [
+        "T1053.005"
+      ],
+      "titleTemplate": "Scheduled task created",
+      "tags": [
+        "task"
+      ],
+      "aggregation": {
+        "threshold": 1,
+        "windowMinutes": 0
+      }
+    },
+    {
+      "id": "LH-P008",
+      "name": "Scheduled task with suspicious action",
+      "severity": "High",
+      "category": "Persistence",
+      "edition": "Pro",
+      "channels": [
+        "Microsoft-Windows-TaskScheduler/Operational"
+      ],
+      "eventIds": [
+        106
+      ],
+      "messageRegex": "(?i)(powershell|cmd\\.exe|wscript|cscript|mshta|rundll32|\\\\Temp\\\\|\\\\AppData\\\\|\\\\ProgramData\\\\|Users\\\\Public)",
+      "description": "A scheduled task was created whose action runs a script interpreter or a file from a user-writable folder.",
+      "recommendation": "Inspect the task action, the account that registered it and its trigger. Disable the task if it is not recognised.",
+      "mitre": [
+        "T1053.005"
+      ],
+      "titleTemplate": "Scheduled task with suspicious action",
+      "tags": [
+        "task",
+        "persistence"
+      ],
+      "aggregation": {
+        "threshold": 1,
+        "windowMinutes": 0
+      }
+    },
+    {
+      "id": "LH-P009",
+      "name": "Defender exclusion added",
+      "severity": "Medium",
+      "category": "Security controls",
+      "edition": "Pro",
+      "channels": [
+        "Microsoft-Windows-Windows Defender/Operational"
+      ],
+      "eventIds": [
+        5007
+      ],
+      "messageRegex": "(?i)exclusion",
+      "description": "A Microsoft Defender exclusion was added. Exclusions are legitimate for some tools but can also be used to keep malware from being scanned.",
+      "recommendation": "Verify the excluded path or process and confirm the exclusion was intended.",
+      "mitre": [
+        "T1562.001"
+      ],
+      "titleTemplate": "Defender exclusion added",
+      "tags": [
+        "defender"
+      ],
+      "aggregation": {
+        "threshold": 1,
+        "windowMinutes": 0
+      }
+    },
+    {
+      "id": "LH-P010",
+      "name": "Defender protection setting changed",
+      "severity": "Medium",
+      "category": "Security controls",
+      "edition": "Pro",
+      "channels": [
+        "Microsoft-Windows-Windows Defender/Operational"
+      ],
+      "eventIds": [
+        5007
+      ],
+      "messageRegex": "(?i)(DisableRealtimeMonitoring|DisableBehaviorMonitoring|DisableIOAVProtection|DisableScriptScanning)",
+      "description": "A Microsoft Defender protection feature was turned off through configuration.",
+      "recommendation": "Confirm the change was intentional and that protection is enabled again.",
+      "mitre": [
+        "T1562.001"
+      ],
+      "titleTemplate": "Defender protection setting changed",
+      "tags": [
+        "defender"
+      ],
+      "aggregation": {
+        "threshold": 1,
+        "windowMinutes": 0
+      }
+    },
+    {
+      "id": "LH-P011",
+      "name": "Successful logon outside business hours",
+      "severity": "Low",
+      "category": "Authentication",
+      "edition": "Pro",
+      "channels": [
+        "Security"
+      ],
+      "eventIds": [
+        4624
+      ],
+      "propertyConditions": [
+        {
+          "index": 8,
+          "regex": "^(2|10)$"
+        },
+        {
+          "index": 5,
+          "regex": "^(?!DWM-|UMFD-|SYSTEM$|LOCAL SERVICE$|NETWORK SERVICE$|Font Driver Host).+"
+        }
+      ],
+      "predicates": [
+        "offhours"
+      ],
+      "description": "A workstation or remote logon succeeded outside the configured business hours (before 06:00 or after 22:00 local time).",
+      "recommendation": "Confirm the logon was expected. Off-hours activity from an unfamiliar account is worth a quick check.",
+      "mitre": [
+        "T1078"
+      ],
+      "titleTemplate": "Off-hours logon by {group}",
+      "tags": [
+        "logon"
+      ],
+      "aggregation": {
+        "threshold": 1,
+        "windowMinutes": 0,
+        "groupByProperty": 5,
+        "groupByLabel": "account"
+      }
+    },
+    {
+      "id": "LH-P012",
+      "name": "Remote Desktop logon from a public address",
+      "severity": "Medium",
+      "category": "Authentication",
+      "edition": "Pro",
+      "channels": [
+        "Security"
+      ],
+      "eventIds": [
+        4624
+      ],
+      "propertyConditions": [
+        {
+          "index": 8,
+          "regex": "^10$"
+        }
+      ],
+      "predicates": [
+        "public_ip"
+      ],
+      "description": "A Remote Desktop logon succeeded from a public IP address (not in a private or loopback range).",
+      "recommendation": "Confirm the user was travelling or working remotely. If not, review the account's credentials and consider restricting RDP to VPN or allow-listed addresses.",
+      "mitre": [
+        "T1021.001"
+      ],
+      "titleTemplate": "RDP logon from a public address",
+      "tags": [
+        "logon",
+        "rdp"
+      ],
+      "aggregation": {
+        "threshold": 1,
+        "windowMinutes": 0
+      }
+    },
+    {
+      "id": "LH-P013",
+      "name": "Kerberos pre-authentication failures",
+      "severity": "Medium",
+      "category": "Authentication",
+      "edition": "Pro",
+      "channels": [
+        "Security"
+      ],
+      "eventIds": [
+        4771
+      ],
+      "description": "Ten or more Kerberos pre-authentication failures within five minutes for the same account, often caused by a wrong password or by a brute-force attempt.",
+      "recommendation": "Identify the client address in the event and verify whether the account owner is behind the attempts.",
+      "mitre": [
+        "T1110"
+      ],
+      "titleTemplate": "Kerberos pre-authentication failures for {group}",
+      "aggregation": {
+        "threshold": 10,
+        "windowMinutes": 5,
+        "groupByProperty": 0,
+        "groupByLabel": "account"
+      }
+    },
+    {
+      "id": "LH-P014",
+      "name": "Multiple accounts locked out",
+      "severity": "Medium",
+      "category": "Authentication",
+      "edition": "Pro",
+      "channels": [
+        "Security"
+      ],
+      "eventIds": [
+        4740
+      ],
+      "description": "Three or more accounts were locked out within fifteen minutes, which may point to a spraying attempt or a mis-configured service account.",
+      "recommendation": "Review the lockout events together and look for a common source address or workstation.",
+      "mitre": [
+        "T1110.003"
+      ],
+      "titleTemplate": "Multiple accounts locked out",
+      "aggregation": {
+        "threshold": 3,
+        "windowMinutes": 15
+      }
+    },
+    {
+      "id": "LH-P015",
+      "name": "Repeated malware detections",
+      "severity": "High",
+      "category": "Malware",
+      "edition": "Pro",
+      "channels": [
+        "Microsoft-Windows-Windows Defender/Operational"
+      ],
+      "eventIds": [
+        1116
+      ],
+      "description": "Three or more malware detections within one hour, which can indicate an active infection or a recurring unwanted program.",
+      "recommendation": "Review every detection path and name, run a full scan and disconnect the machine from the network if the detections keep coming back.",
+      "mitre": [],
+      "titleTemplate": "Repeated malware detections",
+      "aggregation": {
+        "threshold": 3,
+        "windowMinutes": 60
+      }
+    },
+    {
+      "id": "LH-P016",
+      "name": "Event Log service shut down",
+      "severity": "Medium",
+      "category": "Audit",
+      "edition": "Pro",
+      "channels": [
+        "Security"
+      ],
+      "eventIds": [
+        1100
+      ],
+      "description": "The Windows Event Log service shut down while the Security log was in use. Unexpected shutdowns can interrupt auditing.",
+      "recommendation": "Check whether a restart or crash explains the event and whether the log service recovered (event 6005 in the System log).",
+      "mitre": [
+        "T1562.002"
+      ],
+      "titleTemplate": "Event Log service shut down",
+      "tags": [
+        "audit"
+      ]
+    },
+    {
+      "id": "LH-P017",
+      "name": "PowerShell script referencing credential tools",
+      "severity": "High",
+      "category": "Execution",
+      "edition": "Pro",
+      "channels": [
+        "Microsoft-Windows-PowerShell/Operational"
+      ],
+      "eventIds": [
+        4104
+      ],
+      "description": "A PowerShell script block mentions credential-access tools or commands (for example mimikatz, ntdsutil or registry hives containing credentials).",
+      "recommendation": "Read the script block in full and confirm which user ran it. If it was not an approved administrative action, treat the machine as potentially compromised and rotate credentials.",
+      "mitre": [
+        "T1003"
+      ],
+      "titleTemplate": "PowerShell script referencing credential tools",
+      "tags": [
+        "powershell"
+      ],
+      "aggregation": {
+        "threshold": 1,
+        "windowMinutes": 0
+      },
+      "propertyConditions": [
+        {
+          "index": 2,
+          "regex": "(?i)(mimikatz|sekurlsa|lsass|ntdsutil|vaultcmd|cmdkey|sam\\s+dump|reg\\s+save\\s+hklm\\\\sam)"
+        }
+      ]
+    },
+    {
+      "id": "LH-P018",
+      "name": "User account created outside business hours",
+      "severity": "Low",
+      "category": "Account management",
+      "edition": "Pro",
+      "channels": [
+        "Security"
+      ],
+      "eventIds": [
+        4720
+      ],
+      "predicates": [
+        "offhours"
+      ],
+      "description": "A user account was created outside the configured business hours (before 06:00 or after 22:00 local time).",
+      "recommendation": "Confirm the account creation was authorised and expected at that time.",
+      "mitre": [
+        "T1136.001"
+      ],
+      "titleTemplate": "Off-hours account creation: {group}",
+      "tags": [
+        "account"
+      ],
+      "aggregation": {
+        "threshold": 1,
+        "windowMinutes": 0,
+        "groupByProperty": 0,
+        "groupByLabel": "account"
+      }
+    },
+    {
+      "id": "LH-P020",
+      "name": "Process started from a user-writable folder",
+      "severity": "Medium",
+      "category": "Execution",
+      "edition": "Pro",
+      "channels": [
+        "Security"
+      ],
+      "eventIds": [
+        4688
+      ],
+      "description": "A process was started from a temporary or user-writable directory (Temp, AppData, Downloads, ProgramData or Users\\Public).",
+      "recommendation": "Check the process name and command line, the user that started it and whether the file is signed or expected.",
+      "mitre": [
+        "T1204"
+      ],
+      "titleTemplate": "Process started from a user-writable folder",
+      "tags": [
+        "process"
+      ],
+      "aggregation": {
+        "threshold": 1,
+        "windowMinutes": 0
+      },
+      "propertyConditions": [
+        {
+          "index": 5,
+          "regex": "(?i)^\\s*(\\\\Users\\\\[^\\\\]+\\\\(AppData|Downloads|Desktop|Temp|Music|Videos)\\\\|\\\\Windows\\\\Temp\\\\|\\\\Users\\\\Public\\\\|\\\\ProgramData\\\\)"
+        }
+      ]
+    }
+  ]
+}

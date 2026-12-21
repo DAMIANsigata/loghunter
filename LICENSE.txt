@@ -1,0 +1,90 @@
+LOGHUNTER - END USER LICENSE AGREEMENT (EULA)
+=============================================
+
+Product:      LogHunter (Windows desktop application, Free and Pro editions)
+Author:       Damian Gherman
+Copyright:    Copyright (c) 2026 Damian Gherman. All rights reserved.
+Contact:      https://github.com/DAMIANsigata  ·  https://www.linkedin.com/in/gherman-damian  ·  Discord: zwxde
+Version:      1.0.0
+Last updated: 21 December 2026
+
+THIS IS A LEGAL AGREEMENT BETWEEN YOU AND DAMIAN GHERMAN ("the Author") FOR THE LOGHUNTER
+SOFTWARE, INCLUDING ANY UPDATES, RULES, DOCUMENTATION AND REPORTS ("the Software").
+BY INSTALLING, ACTIVATING OR USING THE SOFTWARE YOU AGREE TO THIS AGREEMENT. IF YOU DO NOT
+AGREE, DO NOT INSTALL OR USE THE SOFTWARE.
+
+1. FREE EDITION
+   1.1 The Free edition may be used free of charge for personal and commercial purposes on
+       any number of computers that you own or control.
+   1.2 You may copy and redistribute the unmodified Free edition installer for non-commercial
+       and commercial distribution, provided this agreement is included unmodified and no fee
+       is charged for the Free edition itself (shipping and media costs may be charged).
+
+2. PRO EDITIONS (Pro Lifetime, Pro Monthly, Pro Annual)
+   2.1 Pro features are unlocked by a license key issued after purchase and validated online.
+   2.2 A Pro license is a personal, non-exclusive, non-transferable right to use the Pro
+       features on the number of devices shown in the license (2 devices by default).
+   2.3 Pro Lifetime: the paid license does not expire and covers version 1.x of the Software.
+       New detection rule updates and feature updates are included for 1 year from purchase;
+       the Software continues to work afterwards with the rules it has.
+   2.4 Pro Monthly and Pro Annual subscriptions are billed in advance through the merchant of
+       record (Paddle or Gumroad). The Pro features remain available while the subscription is
+       active and during the grace period described in the documentation. When the subscription
+       ends the Software returns to the Free edition; your data stays on your computer.
+   2.5 One license key may be activated on the number of devices allowed by that license.
+       You may deactivate a device at any time to free the slot.
+
+3. LICENSE VALIDATION
+   3.1 The Software verifies license keys and signed license tokens with the licensing service.
+   3.2 Offline use: a validated Pro installation keeps working without internet for the grace
+       period stated in the Software (30 days for Pro Lifetime, 14 days after expiry for
+       subscriptions). After that Pro features need one online validation.
+   3.3 You may not circumvent, disable or tamper with the license check, or share a Pro
+       license key publicly.
+
+4. RESTRICTIONS
+   4.1 You may not sell, sublicense, rent, lease or redistribute the Pro edition or Pro
+       license keys without written permission from the Author.
+   4.2 You may not reverse engineer, decompile or disassemble the Software except to the extent
+       permitted by applicable law.
+   4.3 You may not remove or alter any copyright, author or trademark notices.
+   4.4 LogHunter is not a security guarantee: findings are heuristic indicators produced from
+       the event logs you choose to analyse. The Author is not liable for missed detections,
+       false positives or decisions taken on the basis of a finding.
+
+5. DATA AND PRIVACY
+   5.1 Event logs, findings and investigations are stored locally on your computer. See
+       PRIVACY-POLICY.md for details about the limited network traffic of the Software.
+   5.2 The Software never stores payment card data.
+
+6. THIRD-PARTY COMPONENTS
+   6.1 Microsoft.Data.Sqlite and SQLite (public domain / MIT), System.Diagnostics.EventLog
+       (MIT). Their licenses apply to those components. Nothing else is bundled.
+
+7. TERM AND TERMINATION
+   7.1 This agreement is effective until terminated. It ends automatically if you breach it.
+   7.2 On termination of a Pro license the Software reverts to the Free edition.
+
+8. WARRANTY DISCLAIMER
+   8.1 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+       INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+       PURPOSE AND NONINFRINGEMENT. THE AUTHOR DOES NOT WARRANT THAT THE SOFTWARE WILL DETECT
+       ANY PARTICULAR ACTIVITY OR ERROR, OR THAT IT WILL OPERATE WITHOUT INTERRUPTION.
+
+9. LIMITATION OF LIABILITY
+   9.1 TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE AUTHOR SHALL NOT BE LIABLE FOR ANY
+       INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL OR PUNITIVE DAMAGES, OR FOR LOSS OF DATA,
+       PROFITS OR BUSINESS, ARISING OUT OF THE USE OF THE SOFTWARE.
+   9.2 THE TOTAL LIABILITY OF THE AUTHOR UNDER THIS AGREEMENT IS LIMITED TO THE AMOUNT YOU
+       PAID FOR THE LICENSE IN THE 12 MONTHS BEFORE THE CLAIM.
+
+10. GOVERNING LAW
+   10.1 This agreement is governed by the laws of the Republic of Moldova, without regard to
+        its conflict of law rules. Mandatory consumer protection rights in your country of
+        residence remain unaffected.
+
+11. CONTACT
+   11.1 Questions about this agreement: see the contact details at the top of this document.
+
+Note: this document is a plain-language template and is not legal advice. Have it reviewed
+for your jurisdiction if you rely on it commercially.

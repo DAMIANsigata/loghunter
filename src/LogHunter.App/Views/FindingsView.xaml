@@ -1,0 +1,70 @@
+<UserControl x:Class="LogHunter.App.Views.FindingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="24,16,24,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" Margin="0,0,0,10">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button Content="Export CSV" Style="{StaticResource SecondaryButton}" Click="ExportCsv_Click" ToolTip="Export the findings currently listed to a CSV file." />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <ComboBox x:Name="SeverityCombo" Style="{StaticResource DarkCombo}" Width="160" SelectionChanged="Severity_Changed">
+                    <ComboBoxItem Content="All severities" Tag="-1" IsSelected="True" />
+                    <ComboBoxItem Content="Critical" Tag="4" />
+                    <ComboBoxItem Content="High" Tag="3" />
+                    <ComboBoxItem Content="Medium" Tag="2" />
+                    <ComboBoxItem Content="Low" Tag="1" />
+                    <ComboBoxItem Content="Info" Tag="0" />
+                </ComboBox>
+                <TextBox x:Name="SearchBox" Width="250" Margin="10,0,0,0" KeyDown="SearchBox_KeyDown" ToolTip="Search in the finding title, rule name and description." />
+                <CheckBox x:Name="OpenOnlyCheck" Style="{StaticResource DarkCheck}" Content="Hide acknowledged" Margin="14,0,0,0" Click="Filter_Changed" />
+                <TextBlock x:Name="CountText" Margin="16,0,0,0" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12" />
+            </StackPanel>
+        </DockPanel>
+
+        <Border Grid.Row="1" x:Name="ProHint" Background="#141F3A" BorderBrush="#2A3A63" BorderThickness="1" CornerRadius="8" Padding="12,8" Margin="0,0,0,10" Visibility="Collapsed">
+            <DockPanel>
+                <Button DockPanel.Dock="Right" Content="See Pro plans" Style="{StaticResource LinkButton}" Click="OpenLicense_Click" VerticalAlignment="Center" />
+                <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="#C7D2FE" Margin="0,0,12,0"
+                           Text="You are viewing the 21 standard rules of the Free edition. Pro adds 19 advanced detection rules and 10 correlation rules." />
+            </DockPanel>
+        </Border>
+
+        <DataGrid Grid.Row="2" x:Name="FindingsGrid" Style="{StaticResource DarkGrid}" MouseDoubleClick="FindingsGrid_MouseDoubleClick" SelectionChanged="FindingsGrid_SelectionChanged">
+            <DataGrid.Columns>
+                <DataGridTemplateColumn Header="SEVERITY" Width="96">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Border CornerRadius="4" Padding="6,2" HorizontalAlignment="Left" Background="{Binding Severity, Converter={StaticResource SeverityBrush}}">
+                                <TextBlock Text="{Binding Severity, Converter={StaticResource SeverityLabel}}" FontSize="10.5" FontWeight="SemiBold" Foreground="White" />
+                            </Border>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Header="FINDING" Binding="{Binding Title}" Width="*" />
+                <DataGridTextColumn Header="RULE" Binding="{Binding RuleId}" Width="78" />
+                <DataGridTextColumn Header="CATEGORY" Binding="{Binding Category}" Width="140" />
+                <DataGridTextColumn Header="EVENTS" Binding="{Binding EventCount}" Width="66" />
+                <DataGridTextColumn Header="FIRST SEEN" Binding="{Binding FirstSeenLocal, StringFormat=yyyy-MM-dd HH:mm}" Width="126" />
+                <DataGridTextColumn Header="LAST SEEN" Binding="{Binding LastSeenLocal, StringFormat=yyyy-MM-dd HH:mm}" Width="126" />
+                <DataGridTemplateColumn Header="ACK" Width="44">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="&#xE73E;" FontFamily="Segoe MDL2 Assets" FontSize="12" Foreground="{StaticResource SuccessBrush}" HorizontalAlignment="Center"
+                                       Visibility="{Binding Acknowledged, Converter={StaticResource BoolToVisibility}}" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <TextBlock Grid.Row="3" x:Name="HintText" Margin="2,10,0,0" Style="{StaticResource MutedText}" FontSize="11.5"
+                   Text="Double-click a finding to see its explanation, suggested next step and the events that matched." />
+    </Grid>
+</UserControl>

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "rulesVersion": "2026.12.1",
+  "notes": "Multi-step correlation rules (Pro edition). Each rule looks for an ordered sequence of events that share a group key (usually an account name) inside a time window.",
+  "rules": [
+    {
+      "id": "LH-C001", "name": "Successful logon after repeated failures", "severity": "High", "category": "Correlation", "edition": "Pro",
+      "windowMinutes": 15,
+      "steps": [
+        { "channels": ["Security"], "eventIds": [4625], "minCount": 5, "groupByProperty": 4 },
+        { "channels": ["Security"], "eventIds": [4624], "minCount": 1, "groupByProperty": 5 }
+      ],
+      "description": "An account failed to log on at least five times and then logged on successfully within 15 minutes. This can be a legitimate user finally typing the right password, or a successful brute-force attempt.",
+      "recommendation": "Confirm the successful logon source address and logon type. If they differ from the user's normal pattern, reset the password and review remote access.",
+      "mitre": ["T1110"]
+    },
+    {
+      "id": "LH-C002", "name": "New account added to a privileged group", "severity": "High", "category": "Correlation", "edition": "Pro",
+      "windowMinutes": 30,
+      "steps": [
+        { "channels": ["Security"], "eventIds": [4720], "minCount": 1, "groupByProperty": 0 },
+        { "channels": ["Security"], "eventIds": [4728, 4732], "minCount": 1, "groupByProperty": 0 }
+      ],
+      "description": "A user account was created and the same account was added to a security-enabled group within 30 minutes. This is a common way to establish lasting access.",
+      "recommendation": "Confirm both actions were authorised. Check which group was joined (Administrators, Remote Desktop Users, etc.) and whether the account is still needed.",
+      "mitre": ["T1136.001", "T1098"]
+    },
+    {
+      "id": "LH-C003", "name": "Audit log cleared and a service installed", "severity": "High", "category": "Correlation", "edition": "Pro",
+      "windowMinutes": 10,
+      "steps": [
+        { "channels": ["Security"], "eventIds": [1102], "minCount": 1 },
+        { "channels": ["System"], "eventIds": [7045], "minCount": 1 }
+      ],
+      "description": "The Security audit log was cleared and a new service was installed shortly afterwards. Clearing logs before installing persistence is a pattern worth checking.",
+      "recommendation": "Review the new service binary path and account, and confirm who cleared the audit log.",
+      "mitre": ["T1070.001", "T1543.003"]
+    },
+    {
+      "id": "LH-C004", "name": "Account locked out and then signed in", "severity": "Medium", "category": "Correlation", "edition": "Pro",
+      "windowMinutes": 30,
+      "steps": [
+        { "channels": ["Security"], "eventIds": [4740], "minCount": 1, "groupByProperty": 0 },
+        { "channels": ["Security"], "eventIds": [4624], "minCount": 1, "groupByProperty": 5 }
+      ],
+      "description": "An account was locked out and the same account logged on successfully within 30 minutes.",
+      "recommendation": "Check where the lockout came from and whether the successful logon came from the same source.",
+      "mitre": ["T1110"]
+    },
+    {
+      "id": "LH-C005", "name": "New service installed and terminated unexpectedly", "severity": "Medium", "category": "Correlation", "edition": "Pro",
+      "windowMinutes": 5,
+      "steps": [
+        { "channels": ["System"], "eventIds": [7045], "minCount": 1, "groupByProperty": 0 },
+        { "channels": ["System"], "eventIds": [7031, 7034], "minCount": 1, "groupByProperty": 0 }
+      ],
+      "description": "A new service was installed and the same service terminated unexpectedly within five minutes, which may indicate a faulty or unstable binary.",
+      "recommendation": "Check the service binary path, whether the file exists and whether it is signed.",
+      "mitre": ["T1543.003"]
+    },
+    {
+      "id": "LH-C006", "name": "Scheduled task created and a service installed", "severity": "Medium", "category": "Correlation", "edition": "Pro",
+      "windowMinutes": 60,
+      "steps": [
+        { "channels": ["Microsoft-Windows-TaskScheduler/Operational"], "eventIds": [106], "minCount": 1 },
+        { "channels": ["System"], "eventIds": [7045], "minCount": 1 }
+      ],
+      "description": "A scheduled task was registered and a new service was installed within an hour. Two persistence mechanisms close together deserve a look.",
+      "recommendation": "Review both the task action and the service binary path. Confirm they belong to the same installer or administrative action.",
+      "mitre": ["T1053.005", "T1543.003"]
+    },
+    {
+      "id": "LH-C007", "name": "Group membership change followed by audit log clear", "severity": "High", "category": "Correlation", "edition": "Pro",
+      "windowMinutes": 30,
+      "steps": [
+        { "channels": ["Security"], "eventIds": [4728, 4732], "minCount": 1 },
+        { "channels": ["Security"], "eventIds": [1102], "minCount": 1 }
+      ],
+      "description": "A group membership was changed and the Security audit log was cleared shortly afterwards.",
+      "recommendation": "Confirm who made the group change and who cleared the log, and whether both were part of the same approved change.",
+      "mitre": ["T1098", "T1070.001"]
+    },
+    {
+      "id": "LH-C008", "name": "Defender exclusion added and malware detected", "severity": "Medium", "category": "Correlation", "edition": "Pro",
+      "windowMinutes": 60,
+      "steps": [
+        { "channels": ["Microsoft-Windows-Windows Defender/Operational"], "eventIds": [5007], "minCount": 1, "propertyIndex": 0, "propertyRegex": "(?i)exclusion" },
+        { "channels": ["Microsoft-Windows-Windows Defender/Operational"], "eventIds": [1116, 1117], "minCount": 1 }
+      ],
+      "description": "A Defender exclusion was added and malware was detected within the following hour.",
+      "recommendation": "Check whether the exclusion covers the detected file path. Review the exclusion list and re-enable protection for that path if needed.",
+      "mitre": ["T1562.001"]
+    },
+    {
+      "id": "LH-C009", "name": "PowerShell activity followed by service creation", "severity": "Medium", "category": "Correlation", "edition": "Pro",
+      "windowMinutes": 15,
+      "steps": [
+        { "channels": ["Microsoft-Windows-PowerShell/Operational"], "eventIds": [4104], "minCount": 1 },
+        { "channels": ["System"], "eventIds": [7045], "minCount": 1 }
+      ],
+      "description": "A PowerShell script block was logged and a new service was installed within 15 minutes. Scripted service installation is a common persistence technique.",
+      "recommendation": "Read the PowerShell script block and compare it with the service that was installed.",
+      "mitre": ["T1059.001", "T1543.003"]
+    },
+    {
+      "id": "LH-C010", "name": "Failed logons and then a successful logon from the same address", "severity": "High", "category": "Correlation", "edition": "Pro",
+      "windowMinutes": 20,
+      "steps": [
+        { "channels": ["Security"], "eventIds": [4625], "minCount": 3, "groupByProperty": 18 },
+        { "channels": ["Security"], "eventIds": [4624], "minCount": 1, "groupByProperty": 18 }
+      ],
+      "description": "Three or more failed logons came from one IP address, followed by a successful logon from the same address within 20 minutes.",
+      "recommendation": "Verify the account that logged on and whether the address is known. If the address is external, consider blocking it.",
+      "mitre": ["T1110", "T1078"]
+    }
+  ]
+}

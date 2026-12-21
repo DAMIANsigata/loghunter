@@ -1,0 +1,52 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{A2448A2B-3872-4536-98B1-5185374660DB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LogHunter.Core", "src\LogHunter.Core\LogHunter.Core.csproj", "{A636E730-72DA-4947-A23B-7416DDB1D04F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LogHunter.App", "src\LogHunter.App\LogHunter.App.csproj", "{5E16A8D5-9DBD-4456-B5B6-DED9714DDCCA}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{36905121-A5E1-4306-A93D-5BB4DC84DE58}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LogHunter.Core.Tests", "tests\LogHunter.Core.Tests\LogHunter.Core.Tests.csproj", "{7985578B-229A-4568-927B-696CC6119007}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tools", "tools", "{2F0945CB-C352-4CB4-9C03-C05C92E2F868}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LogHunter.Cli", "tools\LogHunter.Cli\LogHunter.Cli.csproj", "{D2F403D6-3655-4ED9-8B92-2912B44EE57F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A636E730-72DA-4947-A23B-7416DDB1D04F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A636E730-72DA-4947-A23B-7416DDB1D04F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A636E730-72DA-4947-A23B-7416DDB1D04F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A636E730-72DA-4947-A23B-7416DDB1D04F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5E16A8D5-9DBD-4456-B5B6-DED9714DDCCA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5E16A8D5-9DBD-4456-B5B6-DED9714DDCCA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5E16A8D5-9DBD-4456-B5B6-DED9714DDCCA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5E16A8D5-9DBD-4456-B5B6-DED9714DDCCA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7985578B-229A-4568-927B-696CC6119007}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7985578B-229A-4568-927B-696CC6119007}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7985578B-229A-4568-927B-696CC6119007}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7985578B-229A-4568-927B-696CC6119007}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D2F403D6-3655-4ED9-8B92-2912B44EE57F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D2F403D6-3655-4ED9-8B92-2912B44EE57F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D2F403D6-3655-4ED9-8B92-2912B44EE57F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D2F403D6-3655-4ED9-8B92-2912B44EE57F}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{A636E730-72DA-4947-A23B-7416DDB1D04F} = {A2448A2B-3872-4536-98B1-5185374660DB}
+		{5E16A8D5-9DBD-4456-B5B6-DED9714DDCCA} = {A2448A2B-3872-4536-98B1-5185374660DB}
+		{7985578B-229A-4568-927B-696CC6119007} = {36905121-A5E1-4306-A93D-5BB4DC84DE58}
+		{D2F403D6-3655-4ED9-8B92-2912B44EE57F} = {2F0945CB-C352-4CB4-9C03-C05C92E2F868}
+	EndGlobalSection
+EndGlobal

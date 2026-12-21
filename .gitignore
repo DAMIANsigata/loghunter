@@ -1,0 +1,44 @@
+# ---- build output ----
+bin/
+obj/
+dist/
+release/
+_tools/
+_testdata/
+_build-keys/
+generated/
+
+# ---- IDE ----
+.vs/
+*.user
+*.suo
+*.userprefs
+
+# ---- secrets (never commit) ----
+server/.env
+server/data/
+server/keys/license-private-key.pem
+server/keys/*.pfx
+*.pfx
+*.p12
+*.snk
+
+# ---- development test certificate (public, but local only) ----
+installer/msix/LogHunter-DevTestCert.cer
+
+# ---- OS noise ----
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# MSIX layout copies the published exe during builds
+installer/msix/layout/LogHunter.exe
+installer/msix/layout/Assets/*.scale-*.png
+installer/msix/layout/Assets/Square44x44Logo.png
+installer/msix/layout/Assets/Square150x150Logo.png
+installer/msix/layout/Assets/StoreLogo.png
+installer/msix/layout/Assets/Wide310x150Logo.png
+installer/msix/layout/Assets/Square310x310Logo.png
+installer/msix/layout/Assets/SplashScreen.png
+installer/msix/layout/AppxBlockMap.xml
+installer/msix/layout/[Content_Types].xml

@@ -1,0 +1,11 @@
+# /etc/caddy/Caddyfile — HTTPS reverse proxy for the LogHunter licensing API
+# Replace api.loghunter.app with your domain (Caddy obtains a Let's Encrypt certificate automatically).
+api.loghunter.app {
+    encode gzip
+    reverse_proxy 127.0.0.1:8787 {
+        header_up X-Forwarded-For {remote_host}
+    }
+    log {
+        output file /var/log/caddy/loghunter-api.log
+    }
+}
