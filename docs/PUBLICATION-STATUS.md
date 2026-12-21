@@ -9,7 +9,7 @@ through the seller's own accounts; no paid services were purchased and no fake c
 |---|---|---|
 | GitHub repository (public) | Live, code + docs | https://github.com/DAMIANsigata/loghunter |
 | GitHub Release v1.0.0 | Live — `LogHunter-Setup-1.0.0.exe`, `LogHunter-1.0.0.msix`, `SHA256SUMS.txt`, `RELEASE-NOTES.md` | https://github.com/DAMIANsigata/loghunter/releases/tag/v1.0.0 |
-| Website (GitHub Pages) | Live — landing, privacy, terms, refund policy, checkout page | https://damiansigata.github.io/loghunter/ |
+| Website (GitHub Pages) | Live — landing, privacy, terms, refund policy, checkout page | https://damiansigata.github.io/loghunter/ and the root user site https://damiansigata.github.io/ |
 | Gumroad — LogHunter Pro Lifetime (€29.99) | Published, public | https://zozowave.gumroad.com/l/mhspry |
 | SourceForge — project `loghunter` | Live, imported releases, GitHub Releases integration configured, 5 screenshots | https://sourceforge.net/projects/loghunter/ |
 
@@ -23,7 +23,7 @@ Latest installer: `LogHunter-Setup-1.0.0.exe` — SHA-256 `94c7e2834995a71215c16
 | Product Hunt | **Scheduled** for 22 Dec 2026, 12:01 AM PST | https://www.producthunt.com/posts/loghunter — 5 gallery images, 3 categories, maker role, first comment |
 | AlternativeTo | Submitted, waiting in the review queue | https://alternativeto.net/software/loghunter/ — 4 alternatives suggested (Event Log Explorer, FullEventLogView, Event Viewer, Graylog) |
 | MajorGeeks | Submission e-mail sent to `mgnews@majorgeeks.com` | manual review |
-| Paddle | Account verification + website review **in review** | Product `pro_01mad559jwesnk491vdn5ywx68`; prices: lifetime `pri_01mad5f5cy2dsbqd7agn7tnnve` (€29.99), monthly `pri_01mad5mcw2n0j6zqvd4ehzx7fc` (€5.99), annual `pri_01mad5n3y57bgbjf9j5n19stx2` (€49.99); API key + client-side token created; domain `damiansigata.github.io` resubmitted after the site went live |
+| Paddle | Account verification + website review **in review** | Product `pro_01mad559jwesnk491vdn5ywx68`; prices: lifetime `pri_01mad5f5cy2dsbqd7agn7tnnve` (€29.99), monthly `pri_01mad5mcw2n0j6zqvd4ehzx7fc` (€5.99), annual `pri_01mad5n3y57bgbjf9j5n19stx2` (€49.99); API key + client-side token created. First review said the site looked offline (the domain root returned 404); the root site https://damiansigata.github.io/ is now live and the domain was resubmitted for review |
 | Softpedia | Blocked by the Cloudflare check on `/user/submit.shtml` in Opera GX | Submit manually from another browser: https://www.softpedia.com/user/submit.shtml |
 
 ## Still needed before Pro can be sold end-to-end
