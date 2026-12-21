@@ -60,6 +60,7 @@
   </div>
 
   <div class="note" id="status">Loading checkout…</div>
+  <p class="muted" id="fallback" style="margin-top:10px">Subscriptions are being activated. While Paddle verifies the payment account, you can already buy <a href="https://zozowave.gumroad.com/l/mhspry">LogHunter Pro Lifetime on Gumroad (€29.99, one-time)</a>.</p>
 
   <p class="muted" style="margin-top:22px">
     After payment you receive a license key by e-mail. Enter it in LogHunter → License to activate.
@@ -75,7 +76,14 @@
     var ready = false;
     try {
       if (window.Paddle) {
-        Paddle.Initialize({ token: PADDLE_CLIENT_TOKEN });
+        Paddle.Initialize({
+          token: PADDLE_CLIENT_TOKEN,
+          eventCallback: function (data) {
+            if (data && data.name === 'checkout.error') {
+              status.textContent = 'Paddle checkout is not available right now (the payment account is still being verified). In the meantime you can buy Pro Lifetime on Gumroad — the link is below.';
+            }
+          }
+        });
         ready = true;
         status.textContent = 'Checkout ready. Payments are processed securely by Paddle.com (merchant of record).';
       }
