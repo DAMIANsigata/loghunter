@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LogHunter — Privacy Policy</title><style>
+  :root { --bg:#0b1220; --card:#111b2e; --border:#1e2a44; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; }
+  body { margin:0; font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 28px 24px 60px; }
+  a { color: var(--accent); }
+  h1 { font-size: 32px; margin: 12px 0 4px; } h2 { font-size: 22px; margin-top: 32px; } h3 { font-size: 18px; margin-top: 24px; }
+  p, li { color: #cbd5e1; } code { background:#0f1b30; padding:1px 5px; border-radius:4px; }
+  table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 14px; }
+  th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--card); }
+  header a { color: var(--muted); font-size: 14px; }
+  footer { margin-top: 40px; border-top: 1px solid var(--border); padding-top: 18px; color: var(--muted); font-size: 13px; }
+</style></head>
+<body><div class="wrap">
+<header><a href="index.html">← LogHunter</a></header>
+<h2>LogHunter Privacy Policy</h2>
+<p><strong>Last updated: 21 December 2026</strong></p>
+<p>LogHunter is created and operated by <strong>Damian Gherman</strong> (&quot;we&quot;, &quot;the developer&quot;). This policy explains what LogHunter does with your data. In short: your Windows event logs, findings and investigations stay on your computer; the only network traffic is license validation, update checks and the public price list.</p>
+<p>Contact: <a href="https://github.com/DAMIANsigata">github.com/DAMIANsigata</a> · <a href="https://www.linkedin.com/in/gherman-damian">linkedin.com/in/gherman-damian</a> · Discord: <code>zwxde</code></p>
+<h3>1. What LogHunter reads</h3>
+<p>To analyse your Windows event logs, LogHunter reads the event channels you select (for example System, Application, Security, PowerShell, Task Scheduler and Microsoft Defender operational logs) through the standard Windows Event Log API.</p>
+<p>Collected event data is stored <strong>locally</strong> in a SQLite database:</p>
+<ul>
+<li><code>%LOCALAPPDATA%\LogHunter\loghunter.db</code> – captured events (time, channel, event ID, level, provider, computer name, record ID, user name if the event contains one, message text, event properties, raw XML), findings, investigations, scan history and settings.</li>
+<li><code>%LOCALAPPDATA%\LogHunter\license.dat</code> – your license token, encrypted with Windows DPAPI (current user).</li>
+<li><code>%LOCALAPPDATA%\LogHunter\custom-rules.json</code> – your custom rules.</li>
+<li><code>%LOCALAPPDATA%\LogHunter\reports\</code> – PDF reports you generate.</li>
+<li><code>%LOCALAPPDATA%\LogHunter\logs\loghunter.log</code> – a small diagnostic log (no event content).</li>
+<li><code>%LOCALAPPDATA%\LogHunter\pricing-cache.json</code>, <code>update-cache.json</code> – cached public data.</li>
+</ul>
+<p>LogHunter does <strong>not</strong> upload any of this to us. There is no telemetry, no analytics and no crash reporting.</p>
+<h3>2. When LogHunter connects to the internet</h3>
+<table>
+<tr><th>Purpose</th><th>What is sent</th><th>When</th></tr>
+<tr><td>License activation</td><td>license key, device ID (a SHA-256 hash derived from the Windows MachineGuid, not reversible), device name, app version, OS version</td><td>when you press <strong>Activate</strong></td></tr>
+<tr><td>License validation</td><td>signed license token, device ID, app version</td><td>when you press <strong>Validate now</strong>, and at most once per day when Pro is active</td></tr>
+<tr><td>License deactivation</td><td>signed license token, device ID</td><td>when you press <strong>Deactivate this device</strong></td></tr>
+<tr><td>Update check</td><td>app version, release channel (stable/beta)</td><td>at startup (if enabled) and when you press <strong>Check now</strong></td></tr>
+<tr><td>Price list</td><td>none (plain GET request)</td><td>at startup and when you open the License page</td></tr>
+<tr><td>Purchase</td><td>your browser opens the checkout page of the merchant of record (Paddle or Gumroad)</td><td>when you press <strong>Buy now</strong></td></tr>
+</table>
+<p>The licensing service is operated by the developer and is hosted in the European Union. Requests are sent over HTTPS. Server-side, the licensing service stores the license key (for lookup and support), license status, the last four visible characters of the key, e-mail address supplied at purchase, plan and expiry, the device identifiers/names you activated and a short audit record of activation events.</p>
+<h3>3. Payments</h3>
+<p>Purchases are processed by a <strong>merchant of record</strong> – Paddle.com (Paddle Billing) or Gumroad – depending on where you buy. They handle the payment and applicable taxes. <strong>LogHunter never sees or stores your card details.</strong> Their privacy policies apply to the payment data they collect: <a href="https://www.paddle.com/legal/privacy">paddle.com/privacy</a> and <a href="https://gumroad.com/privacy">gumroad.com/privacy</a>.</p>
+<p>We receive from them what is needed to issue your license: e-mail address, product/plan, order or subscription reference, and refund/cancellation status.</p>
+<h3>4. Legal bases (GDPR)</h3>
+<p>Where the GDPR applies, the processing is based on:</p>
+<ul>
+<li><strong>contract</strong> – issuing and validating your license key and providing updates;</li>
+<li><strong>legitimate interest</strong> – preventing license abuse (device limits, revocation of refunded orders);</li>
+<li><strong>consent</strong> – when you contact us (for example by e-mail) you decide what to share.</li>
+</ul>
+<h3>5. Retention</h3>
+<ul>
+<li><strong>On your computer:</strong> you control the data. Settings offer &quot;Clear captured events and findings&quot;; uninstalling LogHunter keeps <code>%LOCALAPPDATA%\LogHunter</code> unless you delete it.</li>
+<li><strong>Licensing service:</strong> license records are kept while the license is active and for up to 24 months afterwards (accounting and support), then deleted or anonymised. Device activations are deleted when you deactivate or when the license is removed.</li>
+</ul>
+<h3>6. Your rights</h3>
+<p>You may request access, correction or deletion of the license data we hold about you by contacting the address above. You also have the right to complain to the data protection authority in your country (in the Republic of Moldova, the National Center for Personal Data Protection).</p>
+<h3>7. Children</h3>
+<p>LogHunter is a tool for IT professionals and power users and is not directed at children.</p>
+<h3>8. Changes</h3>
+<p>If this policy changes, the updated version is published at the URL where you found it and its date is updated.</p>
+<h3>9. Cookies and tracking</h3>
+<p>The LogHunter website and documentation use no tracking cookies. The checkout pages of Paddle and Gumroad may use their own cookies under their policies.</p>
+<footer>© 2026 Damian Gherman · Created by Damian Gherman · <a href="https://github.com/DAMIANsigata">GitHub</a> · <a href="https://www.linkedin.com/in/gherman-damian">LinkedIn</a> · Discord: zwxde</footer>
+</div></body></html>

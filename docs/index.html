@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LogHunter — Windows event logs, made readable</title>
+<meta name="description" content="LogHunter reads your Windows event logs locally and turns them into plain-language findings with evidence. Free edition; Pro adds correlation, monitoring, PDF reports and custom rules.">
+<style>
+  :root { --bg:#0b1220; --card:#111b2e; --border:#1e2a44; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --purple:#a78bfa; --green:#22c55e; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  header { display:flex; align-items:center; justify-content:space-between; padding: 22px 0; }
+  .brand { display:flex; align-items:center; gap:12px; font-weight:600; font-size:20px; }
+  .brand img { width: 40px; height: 40px; border-radius: 10px; }
+  nav a { color: var(--muted); margin-left: 22px; font-size: 14px; }
+  .hero { padding: 56px 0 40px; display:grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items:center; }
+  h1 { font-size: 46px; line-height: 1.1; margin: 0 0 16px; letter-spacing: -0.5px; }
+  h1 span { color: var(--accent); }
+  .lead { font-size: 18px; color: var(--muted); margin-bottom: 26px; }
+  .btn { display:inline-block; padding: 12px 22px; border-radius: 8px; font-weight: 600; font-size: 15px; }
+  .btn-primary { background: var(--accent); color: #04121f; }
+  .btn-primary:hover { background: #7dd3fc; text-decoration:none; }
+  .btn-ghost { border: 1px solid var(--border); color: var(--text); margin-left: 10px; }
+  .btn-ghost:hover { border-color: var(--accent); text-decoration:none; }
+  .shot { width: 100%; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+  section { padding: 36px 0; }
+  h2 { font-size: 28px; margin: 0 0 18px; }
+  .grid { display:grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+  .card h3 { margin: 0 0 8px; font-size: 16px; }
+  .card p { margin: 0; color: var(--muted); font-size: 14px; }
+  .plans { display:grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .plan { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; display:flex; flex-direction:column; }
+  .plan.featured { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+  .plan .name { font-weight: 600; font-size: 16px; }
+  .plan .price { font-size: 28px; font-weight: 700; margin: 6px 0 2px; }
+  .plan .per { color: var(--muted); font-size: 13px; margin-bottom: 10px; }
+  .plan ul { padding-left: 18px; margin: 0 0 16px; color: var(--muted); font-size: 13.5px; flex: 1; }
+  .plan a.buy { text-align:center; padding: 10px 14px; border-radius: 8px; background: var(--accent); color:#04121f; font-weight:600; }
+  .plan.featured a.buy { background: var(--purple); color: #150c33; }
+  .muted { color: var(--muted); font-size: 14px; }
+  footer { border-top: 1px solid var(--border); padding: 28px 0 40px; color: var(--muted); font-size: 13.5px; }
+  footer a { color: var(--muted); }
+  .pill { display:inline-block; background:#16283f; border:1px solid var(--border); border-radius: 999px; padding: 4px 12px; font-size: 12.5px; color: var(--muted); margin-right: 8px; }
+  @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } .grid, .plans { grid-template-columns: 1fr 1fr; } h1 { font-size: 34px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><img src="https://raw.githubusercontent.com/DAMIANsigata/loghunter/main/assets/branding/LogHunter-logo.png" alt="LogHunter logo"> LogHunter</div>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="https://github.com/DAMIANsigata/loghunter/releases/latest">Download</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <span class="pill">Windows 10 / 11</span><span class="pill">Local · no cloud · no telemetry</span>
+      <h1>Your Windows event logs, <span>made readable.</span></h1>
+      <p class="lead">LogHunter reads the event logs on your own PC and gives you a short list of findings — each with a severity, a plain-English explanation, the events that matched and a suggested next step.</p>
+      <a class="btn btn-primary" href="https://github.com/DAMIANsigata/loghunter/releases/latest">Download free edition</a>
+      <a class="btn btn-ghost" href="#pricing">See Pro</a>
+    </div>
+    <img class="shot" src="https://raw.githubusercontent.com/DAMIANsigata/loghunter/main/docs/screenshots/01-dashboard.png" alt="LogHunter dashboard">
+  </div>
+
+  <section id="features">
+    <h2>What it does</h2>
+    <div class="grid">
+      <div class="card"><h3>Event Explorer</h3><p>Filter by channel, event ID, level or text. Read the full message, the numbered properties and the raw XML.</p></div>
+      <div class="card"><h3>Findings, explained</h3><p>Every rule hit comes with severity, what it means, the evidence events and what to check next. 21 standard rules in the Free edition.</p></div>
+      <div class="card"><h3>Correlation (Pro)</h3><p>Ordered patterns: failed logons followed by a success, a new account added to a privileged group, an audit log cleared before a service installs.</p></div>
+      <div class="card"><h3>Monitoring (Pro)</h3><p>Checks for new events every 30 seconds to 15 minutes while LogHunter is open and alerts you on high findings.</p></div>
+      <div class="card"><h3>Investigations &amp; reports (Pro)</h3><p>Group findings into cases with notes and status. Generate a PDF report or export CSV.</p></div>
+      <div class="card"><h3>Custom rules (Pro)</h3><p>Describe what matters in your environment: channels, event IDs, message or property patterns, thresholds.</p></div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <h2>Pricing</h2>
+    <div class="plans">
+      <div class="plan">
+        <div class="name">Free</div><div class="price">€0</div><div class="per">forever</div>
+        <ul><li>Event Explorer</li><li>21 standard rules</li><li>Basic dashboard</li><li>CSV export</li><li>Unlimited PCs, no account</li></ul>
+        <a class="buy" href="https://github.com/DAMIANsigata/loghunter/releases/latest">Download</a>
+      </div>
+      <div class="plan featured">
+        <div class="name">Pro Lifetime</div><div class="price">€29.99</div><div class="per">one-time · best value</div>
+        <ul><li>19 advanced rules</li><li>10 correlation rules</li><li>Monitoring, PDF reports</li><li>Investigations, custom rules</li><li>2 devices · 1 year of updates</li></ul>
+        <a class="buy" href="https://zozowave.gumroad.com/l/mhspry">Buy on Gumroad</a>
+      </div>
+      <div class="plan">
+        <div class="name">Pro Monthly</div><div class="price">€5.99</div><div class="per">per month</div>
+        <ul><li>All Pro features</li><li>Rule updates while subscribed</li><li>Priority support</li><li>2 devices</li><li>Cancel any time</li></ul>
+        <a class="buy" href="https://zozowave.gumroad.com/l/mhspry">Get Pro</a>
+      </div>
+      <div class="plan">
+        <div class="name">Pro Annual</div><div class="price">€49.99</div><div class="per">per year · save ~30%</div>
+        <ul><li>All Pro features</li><li>Rule updates while subscribed</li><li>Priority support</li><li>2 devices</li><li>Best for regular use</li></ul>
+        <a class="buy" href="https://zozowave.gumroad.com/l/mhspry">Get Pro</a>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:14px">Prices include VAT where required; the merchant of record (Gumroad / Paddle) calculates tax at checkout. LogHunter never sees card data.</p>
+  </section>
+
+  <section>
+    <h2>Honest about limits</h2>
+    <p class="muted">LogHunter is an event log analysis tool — not an antivirus, EDR or a replacement for an enterprise SIEM. Findings are heuristic indicators built from the events you collect: they can be false positives, and no tool finds everything. Coverage depends on which channels you scan and on your Windows audit settings. LogHunter helps you decide where to look next; you decide what to do about it.</p>
+  </section>
+
+  <footer>
+    <p>© 2026 Damian Gherman · Created by Damian Gherman ·
+      <a href="https://github.com/DAMIANsigata">GitHub</a> ·
+      <a href="https://www.linkedin.com/in/gherman-damian">LinkedIn</a> · Discord: <strong>zwxde</strong> ·
+      <a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms of service</a> · <a href="https://github.com/DAMIANsigata/loghunter/blob/main/LICENSE.txt">License</a>
+    </p>
+  </footer>
+</div>
+</body>
+</html>
