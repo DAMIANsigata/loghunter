@@ -7,6 +7,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 _Nothing yet — see the roadmap in the release notes._
 
+## [1.0.1] - 2026-12-22
+
+Maintenance release — licensing endpoint.
+
+### Changed
+
+- The app now uses the live licensing service at `https://loghunter-api.onrender.com` (activation, validation, pricing feed, update feed).
+- Pricing checkout links: Pro Lifetime → Gumroad; Pro Monthly / Pro Annual → the checkout page on the LogHunter site.
+
 ## [1.0.0] - 2026-12-21
 
 First stable release. Created by Damian Gherman.

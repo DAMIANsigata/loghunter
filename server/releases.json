@@ -1,13 +1,13 @@
 {
     "stable":  {
-                   "version":  "1.0.0",
+                   "version":  "1.0.1",
                    "channel":  "stable",
-                   "title":  "LogHunter 1.0.0",
+                   "title":  "LogHunter 1.0.1",
                    "notes":  "First stable release: Windows event log analysis, 21 standard rules, 19 advanced rules and 10 correlation rules (Pro), continuous monitoring, PDF reporting, custom rules and investigation management.",
-                   "downloadUrl":  "https://github.com/DAMIANsigata/loghunter/releases/download/v1.0.0/LogHunter-Setup-1.0.0.exe",
-                   "releaseUrl":  "https://github.com/DAMIANsigata/loghunter/releases/tag/v1.0.0",
-                   "sha256":  "6fb5e32834b8a9d6821d7a85646d8e6655d38bd53a5614b2ed673ac09104eac8",
-                   "publishedAt":  "2026-12-22T02:29:07Z",
+                   "downloadUrl":  "https://github.com/DAMIANsigata/loghunter/releases/download/v1.0.1/LogHunter-Setup-1.0.1.exe",
+                   "releaseUrl":  "https://github.com/DAMIANsigata/loghunter/releases/tag/v1.0.1",
+                   "sha256":  "51238c36b93ff8efbedc037602fc729daac9125c7db82b493013ce8936b26d4c",
+                   "publishedAt":  "2026-12-22T02:53:28Z",
                    "published":  true,
                    "mandatory":  false,
                    "minSupportedVersion":  "1.0.0"

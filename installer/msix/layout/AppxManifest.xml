@@ -7,7 +7,7 @@
   <!-- Identity: Name and Publisher must match the Partner Center reservation.
        For an Individual developer account Publisher is "CN=<your name>" (as shown in Partner Center).
        For a Company account use the company's legal name exactly as registered in Partner Center. -->
-  <Identity Name="DamianGherman.LogHunter" Publisher="CN=Damian Gherman" Version="1.0.0.0"
+  <Identity Name="DamianGherman.LogHunter" Publisher="CN=Damian Gherman" Version="1.0.1.0"
             ProcessorArchitecture="x64" />
 
   <Properties>
@@ -46,6 +46,7 @@
     <rescap:Capability Name="runFullTrust" />
   </Capabilities>
 </Package>
+
 
 
 
