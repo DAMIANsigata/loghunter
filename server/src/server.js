@@ -8,6 +8,7 @@ import { createLicensing } from './licensing.js';
 import { createWebhookHandlers, verifyPaddleSignature, verifyGumroadSignature } from './webhooks.js';
 import { readBody, sendJson, sendText, applyCors, RateLimiter, clientIp, parseJson } from './http-utils.js';
 import * as keys from './keys.js';
+import { githubPersistenceFromEnv } from './persistence.js';
 
 const DAY = 86400;
 
@@ -362,14 +363,25 @@ function publicView(license, reveal = false) {
   return { server, store, licensing, db, deliver };
 }
 
-export function start() {
+export async function start() {
+  // On hosts with an ephemeral filesystem the database is restored from / uploaded to a GitHub backup repo.
+  const backup = githubPersistenceFromEnv(process.env);
+  if (backup) {
+    try { await backup.restore(); } catch (err) { console.warn('[backup] restore failed: ' + (err?.message || err)); }
+  }
   const { privateKeyPem, publicKeyPem } = loadKeys(defaultConfig);
-  const { server } = createApp({ cfg: defaultConfig, privateKeyPem, publicKeyPem });
+  const { server, db } = createApp({ cfg: defaultConfig, privateKeyPem, publicKeyPem });
+  if (backup) {
+    backup.start(() => { try { db.exec('PRAGMA wal_checkpoint(TRUNCATE)'); } catch { /* ignore */ } });
+    db.exec('PRAGMA wal_checkpoint(TRUNCATE)');
+    backup.syncOnce().catch(() => {});
+  }
   server.listen(defaultConfig.port, defaultConfig.host, () => {
     console.log(`LogHunter license server listening on http://${defaultConfig.host}:${defaultConfig.port}`);
     console.log(`Database: ${defaultConfig.dbPath}`);
+    if (backup) console.log(`Backup: ${backup.repo}@${backup.branch}/${backup.remotePath}`);
   });
-  const shutdown = () => server.close(() => process.exit(0));
+  const shutdown = () => { backup?.stop(); server.close(() => process.exit(0)); };
   process.on('SIGINT', shutdown);
   process.on('SIGTERM', shutdown);
   return server;
