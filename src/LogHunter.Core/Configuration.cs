@@ -28,7 +28,7 @@ public static class FeatureKeys
 /// <summary>Product-level configuration that can be changed without rebuilding the application.</summary>
 public static class AppConfig
 {
-    public const string DefaultApiBaseUrl = "https://api.loghunter.app";
+    public const string DefaultApiBaseUrl = "https://loghunter-api.onrender.com";
 
     private sealed class ConfigModel
     {
