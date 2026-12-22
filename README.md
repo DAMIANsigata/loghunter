@@ -37,12 +37,14 @@ Prices live in `pricing.json` (bundled + server `/v1/pricing` + optional local o
 
 ## Install
 
-1. Download `LogHunter-Setup-1.0.0.exe` from the release folder.
-2. Verify the SHA-256: `certutil -hashfile LogHunter-Setup-1.0.0.exe SHA256` and compare with `checksums/SHA256SUMS.txt`.
-3. Run the installer (per-user or all-users; no other software is bundled).
+1. Download **[LogHunter-Setup-1.0.1.exe](https://github.com/DAMIANsigata/loghunter/releases/download/v1.0.1/LogHunter-Setup-1.0.1.exe)** (double-click the `.exe` — the installer wizard opens: Next → Install → Finish; no commands or PowerShell needed).
+2. Optional: verify the SHA-256: `certutil -hashfile LogHunter-Setup-1.0.1.exe SHA256` and compare with `checksums/SHA256SUMS.txt`.
+3. The installer works per-user or all-users; no other software is bundled.
 4. Start **LogHunter**. The Free edition works immediately, no key needed. For the Security log, use **Restart as administrator**.
 
-Alternative: `LogHunter.msix` (Microsoft Store / sideload). Details and silent-install flags: [INSTALLATION-GUIDE.md](INSTALLATION-GUIDE.md).
+Or install from the **Microsoft Store**: https://apps.microsoft.com/detail/9pbtjhxx9pgp.
+
+Advanced: `LogHunter-1.0.1.msix` (sideload only — needs a certificate and `Add-AppxPackage`). Details and silent-install flags: [INSTALLATION-GUIDE.md](INSTALLATION-GUIDE.md).
 
 ## System requirements
 
