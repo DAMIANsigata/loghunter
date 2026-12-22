@@ -1,57 +1,42 @@
-# LogHunter — publication status (22 December 2026)
+# LogHunter — publication status (22 December 2026, morning)
 
-Snapshot of where LogHunter is published and what is still pending. Everything below was submitted
-through the seller's own accounts; no paid services were purchased and no fake claims were made.
+Everything below was done through the owner's own accounts. No paid services were bought.
 
-## Live now
+## Live
 
 | Channel | Status | Link |
 |---|---|---|
-| GitHub repository (public) | Live, code + docs | https://github.com/DAMIANsigata/loghunter |
-| GitHub Release v1.0.0 | Live — `LogHunter-Setup-1.0.0.exe`, `LogHunter-1.0.0.msix`, `SHA256SUMS.txt`, `RELEASE-NOTES.md` | https://github.com/DAMIANsigata/loghunter/releases/tag/v1.0.0 |
-| Website (GitHub Pages) | Live — landing, privacy, terms, refund policy, checkout page | https://damiansigata.github.io/loghunter/ and the root user site https://damiansigata.github.io/ |
-| Gumroad — LogHunter Pro Lifetime (€29.99) | Published, public | https://zozowave.gumroad.com/l/mhspry |
-| SourceForge — project `loghunter` | Live, imported releases, GitHub Releases integration configured, 5 screenshots | https://sourceforge.net/projects/loghunter/ |
+| GitHub repository (public) | Code, docs, issues | https://github.com/DAMIANsigata/loghunter |
+| GitHub Releases | **v1.0.1** (current): `LogHunter-Setup-1.0.1.exe`, `LogHunter-1.0.1.msix`, `SHA256SUMS.txt`, `RELEASE-NOTES.md` | https://github.com/DAMIANsigata/loghunter/releases/tag/v1.0.1 |
+| Website (GitHub Pages) | Landing + privacy/terms/refund/checkout; download buttons point straight to the `.exe` installer | https://damiansigata.github.io/loghunter/ and https://damiansigata.github.io/ |
+| Licensing server (Render, free plan, HTTPS) | **Live**: `/v1/health` 200, database restored from the GitHub state repo | https://loghunter-api.onrender.com |
+| Gumroad — LogHunter Pro Lifetime €29.99 | Live, file = `LogHunter-Setup-1.0.1.exe` (installer), license key block, ping signing | https://zozowave.gumroad.com/l/mhspry |
+| Paddle — subscriptions €5.99/mo, €49.99/yr | **Account live**, domain `damiansigata.github.io` approved, default payment link set, checkout loads (`checkout.loaded`); payout settings submitted (Wire transfer, USD, IBAN MD93ML022590000000008225, SWIFT MOLDMD2X) | https://damiansigata.github.io/loghunter/checkout.html |
+| Microsoft Store — LogHunter | **Published** (1.0.0). Update **1.0.1 in certification** (submission 2) with the new licensing endpoint | https://apps.microsoft.com/detail/9pbtjhxx9pgp |
+| SourceForge — `loghunter` | Live, v1.0.1 imported automatically (GitHub Releases integration), latest download = `LogHunter-Setup-1.0.1.exe`, 5 screenshots | https://sourceforge.net/projects/loghunter/ |
+| Product Hunt | Launched / scheduled for 22 Dec 2026 12:01 AM PST | https://www.producthunt.com/products/loghunter |
 
-Latest installer: `LogHunter-Setup-1.0.0.exe` — SHA-256 `94c7e2834995a71215c1661addd5d9d6410c9850dd284b3bd8650ac8889ae896`.
+## Waiting on a platform
 
-## Submitted, waiting on the platform
+| Channel | Status |
+|---|---|
+| Microsoft Store 1.0.1 update | In certification (submission 2) |
+| Paddle payout details | Submitted — Paddle verifies the bank account before the first payout |
+| AlternativeTo | In the review queue — https://alternativeto.net/software/loghunter/ |
+| MajorGeeks | Submission e-mail sent to `mgnews@majorgeeks.com` |
+| Softpedia | Cloudflare check blocks the submission page in Opera GX — try from another browser: https://www.softpedia.com/user/submit.shtml |
 
-| Channel | Status | Notes |
-|---|---|---|
-| Microsoft Store (Partner Center) | **In certification** — submission 1, product `9PBTJHXX9PGP` | Free app; Store MSIX identity `ZWXDE.LogHunter` (`build-store-msix.ps1`); listing, age rating questionnaire, pricing, restricted capability justification and reviewer notes (incl. a test license key) submitted |
-| Product Hunt | **Scheduled** for 22 Dec 2026, 12:01 AM PST | https://www.producthunt.com/posts/loghunter — 5 gallery images, 3 categories, maker role, first comment |
-| AlternativeTo | Submitted, waiting in the review queue | https://alternativeto.net/software/loghunter/ — 4 alternatives suggested (Event Log Explorer, FullEventLogView, Event Viewer, Graylog) |
-| MajorGeeks | Submission e-mail sent to `mgnews@majorgeeks.com` | manual review |
-| Paddle | Account verification + website review **in review** | Product `pro_01mad559jwesnk491vdn5ywx68`; prices: lifetime `pri_01mad5f5cy2dsbqd7agn7tnnve` (€29.99), monthly `pri_01mad5mcw2n0j6zqvd4ehzx7fc` (€5.99), annual `pri_01mad5n3y57bgbjf9j5n19stx2` (€49.99); API key + client-side token created. First review said the site looked offline (the domain root returned 404); the root site https://damiansigata.github.io/ is now live and the domain was resubmitted for review |
-| Softpedia | Blocked by the Cloudflare check on `/user/submit.shtml` in Opera GX | Submit manually from another browser: https://www.softpedia.com/user/submit.shtml |
+## Configuration notes
 
-## Still needed before Pro can be sold end-to-end
+- App default API base URL: `https://loghunter-api.onrender.com` (built into 1.0.1; can still be overridden with `%LOCALAPPDATA%\LogHunter\config.json`).
+- Render service `loghunter-api`: Docker, free instance; env vars include `PRIVATE_KEY_PEM`, `ADMIN_TOKEN`, Paddle keys/prices, Paddle webhook secret, Gumroad signing secret + product id, `GITHUB_BACKUP_REPO=DAMIANsigata/loghunter-state` and `GITHUB_BACKUP_TOKEN` (fine-grained token, Contents read/write on that private repo only).
+- Persistence on Render's ephemeral disk: the SQLite DB is restored from / uploaded to `DAMIANsigata/loghunter-state` (`server/src/persistence.js`). GitHub Actions workflow `.github/workflows/keepalive.yml` pings `/v1/health` every 10 minutes so the free instance does not spin down.
+- Paddle notification destination: `https://loghunter-api.onrender.com/webhooks/paddle` (58 events, Active); its secret is in the Render env (`PADDLE_WEBHOOK_SECRET`).
+- Gumroad ping endpoint: `https://loghunter-api.onrender.com/webhooks/gumroad` (signing enabled).
+- Microsoft Store packages: `scripts/build-store-msix.ps1` builds `LogHunter-<ver>-store.msix` with identity `ZWXDE.LogHunter`, publisher `CN=55981815-3A07-49EB-814F-5626B9C3E4C0`.
+- Reviewer test license key (in the live database): `LH-PRO-29VY-STA8-81VJ-N2WB` (store-review@microsoft.com, lifetime, 2 devices).
+- Checksums for 1.0.1: Setup `51238c36b93ff8efbedc037602fc729daac9125c7db82b493013ce8936b26d4c`, MSIX `693339e87a0c40eed64447447b6c8fb48844a13f8bf036b42d133fd41438416c`, exe `f08b23e5ec830d32f5d753626567275c0b3deb04d69e27f46da95da51529a2f0`.
 
-1. **Deploy the licensing server** (Node.js, `server/`) to a public HTTPS host — the desktop app activates
-   Pro through `https://api.loghunter.app` (or a URL set in `%LOCALAPPDATA%\LogHunter\config.json`).
-   Without it, buyers get their license key but activation cannot complete; the app keeps working in Free mode.
-2. After the server is reachable: set the Gumroad ping endpoint (already configured as
-   `https://api.loghunter.app/webhooks/gumroad`, signing enabled), configure the Paddle notification
-   destination (`/webhooks/paddle`) and paste its secret into `server/.env`.
-3. When Paddle approves the account and the domain, the checkout page
-   (`https://damiansigata.github.io/loghunter/checkout.html`) will process the monthly and annual
-   subscriptions. Until then the page shows a note pointing to Gumroad for the Lifetime plan.
+## Installing (for users)
 
-## Selling configuration (already in place)
-
-- Gumroad: payout bank account (Moldindconbank, MDL) + personal PayPal connected; ping signing enabled;
-  ping endpoint `https://api.loghunter.app/webhooks/gumroad`; product id `571325`.
-- Paddle: product + 3 prices created in EUR; API key and client-side token stored locally in `server/.env`;
-  `.env` also holds the Gumroad signing secret and the Paddle price ids.
-- Microsoft Store listing: free base price, public audience, all markets, IARC questionnaire completed
-  (rating pending IARC e-mail), `runFullTrust` justification submitted.
-
-## Notes
-
-- The desktop app’s Buy buttons now point to the live pages: Lifetime → Gumroad; Monthly / Annual →
-  `checkout.html?plan=...` on the GitHub Pages site.
-- Store package for Partner Center is built with `scripts/build-store-msix.ps1`
-  (identity `ZWXDE.LogHunter`, publisher `CN=55981815-3A07-49EB-814F-5626B9C3E4C0`); the GitHub release
-  keeps the sideload MSIX signed with the development certificate.
-- Store screenshots (1920×1080) and display icons are generated by `scripts/make-store-screenshots.py`.
+Double-click **LogHunter-Setup-1.0.1.exe** → Next → Install → Finish. No commands, no PowerShell. The Microsoft Store version installs with the Store's Install button.
