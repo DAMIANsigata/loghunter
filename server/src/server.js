@@ -8,7 +8,7 @@ import { createLicensing } from './licensing.js';
 import { createWebhookHandlers, verifyPaddleSignature, verifyGumroadSignature } from './webhooks.js';
 import { readBody, sendJson, sendText, applyCors, RateLimiter, clientIp, parseJson } from './http-utils.js';
 import * as keys from './keys.js';
-import { githubPersistenceFromEnv } from './persistence.js';
+import { githubPersistenceFromEnv, createGitHubPersistence } from './persistence.js';
 
 const DAY = 86400;
 
@@ -369,7 +369,8 @@ function publicView(license, reveal = false) {
 
 export async function start() {
   // On hosts with an ephemeral filesystem the database is restored from / uploaded to a GitHub backup repo.
-  const backup = githubPersistenceFromEnv(process.env);
+  const backupCfg = githubPersistenceFromEnv(process.env);
+  const backup = backupCfg ? createGitHubPersistence({ ...backupCfg, dbPath: defaultConfig.dbPath, log: console }) : null;
   if (backup) {
     try { await backup.restore(); } catch (err) { console.warn('[backup] restore failed: ' + (err?.message || err)); }
   }
