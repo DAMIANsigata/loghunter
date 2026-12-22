@@ -13,7 +13,11 @@ import { githubPersistenceFromEnv } from './persistence.js';
 const DAY = 86400;
 
 export function loadKeys(cfg = defaultConfig) {
-  const privateKeyPem = fs.readFileSync(cfg.privateKeyPath, 'utf8');
+  // PRIVATE_KEY_PEM lets hosts without secret files (e.g. free PaaS plans) supply the signing key as an env var.
+  const envPem = process.env.PRIVATE_KEY_PEM;
+  const privateKeyPem = envPem && envPem.trim()
+    ? envPem.replace(/\\n/g, '\n')
+    : fs.readFileSync(cfg.privateKeyPath, 'utf8');
   const publicKeyPem = fs.existsSync(cfg.publicKeyPath)
     ? fs.readFileSync(cfg.publicKeyPath, 'utf8')
     : crypto.createPublicKey(privateKeyPem).export({ type: 'spki', format: 'pem' });
